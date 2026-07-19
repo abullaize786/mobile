@@ -1,0 +1,2604 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AgriRide - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- Auth wrapper and splash screens -->
+        <div id="splash-view" class="auth-wrapper" style="z-index: 6000; flex-direction: column; justify-content: space-between; background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(232, 245, 233, 0.85)), url('tractor.png'); background-size: cover; background-position: center; padding-top: 25vh;">
+            <div style="text-align: center;">
+                <div style="font-size: 54px; color: #166534; display: flex; justify-content: center; margin-bottom: -15px;">
+                    <i class="fa-solid fa-tractor" style="position: relative; z-index: 2;"></i>
+                </div>
+                <div style="font-size: 48px; font-weight: 800; display: flex; justify-content: center; align-items: baseline;">
+                    <span style="color: #14532d;">agri</span><span style="color: #65a30d;">ride</span>
+                </div>
+                <div style="font-size: 16px; font-weight: 700; color: #14532d; letter-spacing: 6px; margin-top: 0px; margin-bottom: 20px;">
+                
+                </div>
+                <div style="font-size: 14px; color: #3f3f46; font-weight: 500;">
+                    Your Ride. Your Field. Our Pride.
+                </div>
+            </div>
+            <div style="text-align: center; margin-bottom: 60px;">
+                <div style="width: 120px; height: 4px; background: #d1d5db; border-radius: 4px; margin: 0 auto 8px; overflow: hidden;">
+                    <div id="splash-progress" style="width: 0%; height: 100%; background: #16a34a; transition: width 0.1s linear;"></div>
+                </div>
+                <div style="font-size: 16px; font-weight: 800; color: #166534; margin-bottom: 2px;" id="splash-percentage">0%</div>
+                <div style="font-size: 12px; color: #14532d; font-weight: 600;">Loading...</div>
+            </div>
+        </div>
+
+        <div id="welcome-view" class="auth-wrapper" style="display: none; z-index: 5000; background-image: url('tractor.png'); background-size: cover; background-position: center;">
+            <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.8) 35%, rgba(255, 255, 255, 0) 65%);"></div>
+            <div style="position: relative; z-index: 10; padding: 40px 24px; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+                <div style="margin-top: 40px;">
+                    <h1 style="font-size: 42px; font-weight: 800; color: #111827; line-height: 1.1; margin-bottom: 16px;">Welcome<br>to Farm<br>Management!</h1>
+                    <p style="font-size: 15px; color: #374151; font-weight: 500; line-height: 1.5; max-width: 280px;">Simplify your farm operations and cultivate success.</p>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 30px;">
+                    <button onclick="showAuthPage('login')" style="background: #117038; color: white; border: none; padding: 16px; border-radius: 999px; font-size: 16px; font-weight: 700; width: 100%; cursor: pointer;">Sign in</button>
+                    <button onclick="showAuthPage('signup')" style="background: #b47f44; color: white; border: none; padding: 16px; border-radius: 999px; font-size: 16px; font-weight: 700; width: 100%; cursor: pointer;">Create account</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="login-view" class="auth-wrapper" style="display: none; z-index: 5000; background: #fafafa; padding: 24px;">
+            <button id="login-back-btn" onclick="showAuthPage('welcome')" style="background: #e8f5e9; border: none; width: 40px; height: 40px; border-radius: 50%; color: #166534; margin-bottom: 30px; cursor: pointer; display: flex; align-items: center; justify-content: center;"><i class="fa-solid fa-chevron-left"></i></button>
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h2 style="font-size: 32px; font-weight: 800; color: #111827; margin-bottom: 8px;">Welcome Back</h2>
+                <p style="color: #6b7280; font-size: 14px;">Login to your account</p>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; font-size: 13px; font-weight: 700; color: #374151; margin-bottom: 8px;">Username/email</label>
+                <div style="position: relative;">
+                    <i class="fa-solid fa-user" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #166534;"></i>
+                    <input type="text" id="login-email" placeholder="username or email" style="width: 100%; background: #e8f5e9; border: none; padding: 16px 16px 16px 44px; border-radius: 16px; font-size: 14px; outline: none; font-family: 'Inter', sans-serif;">
+                </div>
+            </div>
+            <div style="margin-bottom: 12px;">
+                <label style="display: block; font-size: 13px; font-weight: 700; color: #374151; margin-bottom: 8px;">Password</label>
+                <div style="position: relative;">
+                    <i class="fa-solid fa-lock" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #166534;"></i>
+                    <input type="password" id="login-password" placeholder="••••••••" style="width: 100%; background: #e8f5e9; border: none; padding: 16px 44px; border-radius: 16px; font-size: 14px; outline: none; font-family: 'Inter', sans-serif;">
+                    <i class="fa-solid fa-eye" id="login-toggle-password" onclick="toggleLoginPassword()" style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: #166534; cursor: pointer;"></i>
+                </div>
+            </div>
+            <div style="text-align: right; margin-bottom: 30px;">
+                <a href="#" onclick="handleForgotPassword()" style="color: #9ca3af; font-size: 12px; text-decoration: none;">Forget Password?</a>
+            </div>
+            <button onclick="processAuth('login')" style="background: #166534; color: white; border: none; padding: 16px; border-radius: 999px; font-size: 16px; font-weight: 700; width: 100%; cursor: pointer; margin-bottom: 24px;">Login</button>
+            <div style="text-align: center; margin-bottom: 24px; color: #9ca3af; font-size: 12px;">Or sign in with</div>
+            <button onclick="loginWithGoogle()" style="background: #f3f4f6; color: #374151; border: none; padding: 14px; border-radius: 999px; font-size: 14px; font-weight: 600; width: 100%; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 30px;">
+                <i class="fa-brands fa-google" style="color:#DB4437; font-size:16px;"></i> Login with Google
+            </button>
+            <div style="text-align: center; font-size: 14px; color: #9ca3af; margin-bottom: 24px;">
+                Don't have an account? <a href="#" onclick="showAuthPage('signup')" style="color: #166534; font-weight: 700; text-decoration: none;">Sign Up</a>
+            </div>
+            <div style="text-align: center; font-size: 13px; color: #9ca3af; padding-bottom: 20px;">
+                <i class="fa-solid fa-circle-check" style="color: #166534;"></i> Keep me Sign in
+            </div>
+        </div>
+
+        <div id="signup-view" class="auth-wrapper" style="display: none; z-index: 5000; background: #fafafa; padding: 24px; overflow-y: auto;">
+            <button onclick="showAuthPage('welcome')" style="background: #e8f5e9; border: none; width: 40px; height: 40px; border-radius: 50%; color: #166534; margin-bottom: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center;"><i class="fa-solid fa-chevron-left"></i></button>
+            <div style="text-align: center; margin-bottom: 24px;">
+                <h2 style="font-size: 32px; font-weight: 800; color: #111827; margin-bottom: 8px;">Create Account</h2>
+                <p style="color: #6b7280; font-size: 14px;">Fill details to get started</p>
+            </div>
+            <div style="margin-bottom: 16px;">
+                <label style="display: block; font-size: 13px; font-weight: 700; color: #374151; margin-bottom: 8px;">Full Name</label>
+                <div style="position: relative;">
+                    <i class="fa-regular fa-user" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #166534;"></i>
+                    <input type="text" id="signup-name" placeholder="Enter full name" style="width: 100%; background: #e8f5e9; border: none; padding: 16px 16px 16px 44px; border-radius: 16px; font-size: 14px; outline: none; font-family: 'Inter', sans-serif;">
+                </div>
+            </div>
+            <div style="margin-bottom: 16px;">
+                <label style="display: block; font-size: 13px; font-weight: 700; color: #374151; margin-bottom: 8px;">Email Address</label>
+                <div style="position: relative;">
+                    <i class="fa-regular fa-envelope" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #166534;"></i>
+                    <input type="email" id="signup-email" placeholder="example@gmail.com" style="width: 100%; background: #e8f5e9; border: none; padding: 16px 16px 16px 44px; border-radius: 16px; font-size: 14px; outline: none; font-family: 'Inter', sans-serif;">
+                </div>
+            </div>
+            <div style="margin-bottom: 16px;">
+                <label style="display: block; font-size: 13px; font-weight: 700; color: #374151; margin-bottom: 8px;">Phone Number</label>
+                <div style="position: relative;">
+                    <i class="fa-solid fa-phone" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #166534;"></i>
+                    <input type="tel" id="signup-phone" placeholder="9876543210" style="width: 100%; background: #e8f5e9; border: none; padding: 16px 16px 16px 44px; border-radius: 16px; font-size: 14px; outline: none; font-family: 'Inter', sans-serif;">
+                </div>
+            </div>
+            <div style="margin-bottom: 24px;">
+                <label style="display: block; font-size: 13px; font-weight: 700; color: #374151; margin-bottom: 8px;">Password</label>
+                <div style="position: relative;">
+                    <i class="fa-solid fa-lock" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #166534;"></i>
+                    <input type="password" id="signup-password" placeholder="••••••••" style="width: 100%; background: #e8f5e9; border: none; padding: 16px 44px; border-radius: 16px; font-size: 14px; outline: none; font-family: 'Inter', sans-serif;">
+                </div>
+            </div>
+            <button onclick="processAuth('signup')" style="background: #166534; color: white; border: none; padding: 16px; border-radius: 999px; font-size: 16px; font-weight: 700; width: 100%; cursor: pointer; margin-bottom: 24px;">Create Account</button>
+            <div style="text-align: center; font-size: 14px; color: #9ca3af; padding-bottom: 20px;">
+                Already have an account? <a href="#" onclick="showAuthPage('login')" style="color: #166534; font-weight: 700; text-decoration: none;">Login</a>
+            </div>
+        </div>
+        
+        <!-- Forgot Password View -->
+        <div id="forgot-view" class="auth-wrapper" style="display: none; z-index: 5000; background: #fafafa; padding: 24px;">
+            <button onclick="showAuthPage('login')" style="background: #e8f5e9; border: none; width: 40px; height: 40px; border-radius: 50%; color: #166534; margin-bottom: 30px; cursor: pointer; display: flex; align-items: center; justify-content: center;"><i class="fa-solid fa-chevron-left"></i></button>
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h2 style="font-size: 32px; font-weight: 800; color: #111827; margin-bottom: 8px;">Reset Password</h2>
+                <p style="color: #6b7280; font-size: 14px;">Enter your email to receive a password reset link</p>
+            </div>
+            <div style="margin-bottom: 30px;">
+                <label style="display: block; font-size: 13px; font-weight: 700; color: #374151; margin-bottom: 8px;">Email Address</label>
+                <div style="position: relative;">
+                    <i class="fa-regular fa-envelope" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #166534;"></i>
+                    <input type="email" id="forgot-email" placeholder="example@gmail.com" style="width: 100%; background: #e8f5e9; border: none; padding: 16px 16px 16px 44px; border-radius: 16px; font-size: 14px; outline: none; font-family: 'Inter', sans-serif;">
+                </div>
+            </div>
+            <button onclick="processForgotPassword()" id="btn-forgot-submit" style="background: #166534; color: white; border: none; padding: 16px; border-radius: 999px; font-size: 16px; font-weight: 700; width: 100%; cursor: pointer; margin-bottom: 24px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                Send Reset Link
+            </button>
+        </div>
+
+        <!-- Google Sign-In Mock Overlay -->
+        <div id="google-auth-overlay" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 7000; align-items: center; justify-content: center; backdrop-filter: blur(4px); transition: opacity 0.3s ease-in-out;">
+            <div style="background: #ffffff; border-radius: 16px; width: 90%; max-width: 380px; box-shadow: 0 10px 25px rgba(0,0,0,0.25); overflow: hidden; font-family: 'Roboto', 'Inter', sans-serif;">
+                <!-- Header -->
+                <div style="padding: 24px; text-align: center; border-bottom: 1px solid #f3f4f6;">
+                    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="32px" height="32px" viewBox="0 0 48 48" style="margin-bottom: 12px; display: inline-block;">
+                        <g>
+                            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
+                            <path fill="#4285F4" d="M46.5 24c0-1.55-.15-3.24-.47-4.77H24v9.03h12.75c-.53 2.87-2.14 5.31-4.59 6.94l7.15 5.54C43.51 36.3 46.5 30.82 46.5 24z"></path>
+                            <path fill="#FBBC05" d="M10.54 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.98-6.19z"></path>
+                            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.15-5.54c-1.99 1.33-4.51 2.1-8.74 2.1-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
+                        </g>
+                    </svg>
+                    <h3 style="font-size: 18px; font-weight: 500; color: #202124; margin: 0 0 4px 0;">Sign in with Google</h3>
+                    <p style="font-size: 13px; color: #5f6368; margin: 0;">to continue to AgriRide</p>
+                </div>
+                <!-- Account List -->
+                <div id="google-account-list" style="padding: 12px 0;">
+                    <div onclick="selectGoogleAccount('Rajesh Kumar', 'rajesh.kumar@gmail.com', 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100')" style="display: flex; align-items: center; padding: 12px 24px; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='#f8f9fa'" onmouseout="this.style.background='transparent'">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100" style="width: 36px; height: 36px; border-radius: 50%; margin-right: 12px; object-fit: cover;" alt="Rajesh avatar">
+                        <div style="text-align: left;">
+                            <div style="font-size: 14px; font-weight: 500; color: #3c4043;">Rajesh Kumar</div>
+                            <div style="font-size: 12px; color: #5f6368;">rajesh.kumar@gmail.com</div>
+                        </div>
+                    </div>
+                    <div onclick="selectGoogleAccount('Suresh Patel', 'suresh.patel@gmail.com', 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=100')" style="display: flex; align-items: center; padding: 12px 24px; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='#f8f9fa'" onmouseout="this.style.background='transparent'">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=100" style="width: 36px; height: 36px; border-radius: 50%; margin-right: 12px; object-fit: cover;" alt="Suresh avatar">
+                        <div style="text-align: left;">
+                            <div style="font-size: 14px; font-weight: 500; color: #3c4043;">Suresh Patel</div>
+                            <div style="font-size: 12px; color: #5f6368;">suresh.patel@gmail.com</div>
+                        </div>
+                    </div>
+                    <div onclick="useAnotherGoogleAccount()" style="display: flex; align-items: center; padding: 12px 24px; cursor: pointer; transition: background 0.2s; border-top: 1px solid #f3f4f6;" onmouseover="this.style.background='#f8f9fa'" onmouseout="this.style.background='transparent'">
+                        <div style="width: 36px; height: 36px; border-radius: 50%; border: 1px solid #dadce0; display: flex; align-items: center; justify-content: center; margin-right: 12px; color: #1a73e8;">
+                            <i class="fa-regular fa-user" style="font-size: 14px;"></i>
+                        </div>
+                        <div style="text-align: left; font-size: 14px; font-weight: 500; color: #1a73e8;">Use another account</div>
+                    </div>
+                </div>
+                <!-- Custom Email Input View (initially hidden) -->
+                <div id="google-custom-input-view" style="display: none; padding: 24px; text-align: left;">
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; font-size: 13px; font-weight: 600; color: #5f6368; margin-bottom: 8px;">Email or phone</label>
+                        <input type="email" id="google-custom-email" placeholder="example@gmail.com" style="width: 100%; border: 1px solid #dadce0; padding: 12px; border-radius: 4px; font-size: 14px; outline: none; box-sizing: border-box; transition: border-color 0.2s;" onfocus="this.style.borderColor='#1a73e8'" onblur="this.style.borderColor='#dadce0'">
+                    </div>
+                    <div style="margin-bottom: 24px;">
+                        <label style="display: block; font-size: 13px; font-weight: 600; color: #5f6368; margin-bottom: 8px;">Enter Name (Optional)</label>
+                        <input type="text" id="google-custom-name" placeholder="Your Name" style="width: 100%; border: 1px solid #dadce0; padding: 12px; border-radius: 4px; font-size: 14px; outline: none; box-sizing: border-box; transition: border-color 0.2s;" onfocus="this.style.borderColor='#1a73e8'" onblur="this.style.borderColor='#dadce0'">
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <button onclick="backToGoogleAccounts()" style="background: none; border: none; color: #1a73e8; font-weight: 500; font-size: 14px; cursor: pointer; padding: 8px 12px; border-radius: 4px;" onmouseover="this.style.background='#f1f3f4'" onmouseout="this.style.background='none'">Back</button>
+                        <button onclick="submitCustomGoogleAccount()" style="background: #1a73e8; color: white; border: none; padding: 10px 24px; border-radius: 4px; font-size: 14px; font-weight: 500; cursor: pointer;">Next</button>
+                    </div>
+                </div>
+                <!-- Footer / Cancel -->
+                <div style="padding: 16px 24px; text-align: right; background: #f8f9fa; border-top: 1px solid #f3f4f6; display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 11px; color: #5f6368; max-width: 200px; text-align: left; line-height: 1.3;">To continue, Google will share your name and email with AgriRide.</span>
+                    <button onclick="closeGoogleAuth()" style="background: none; border: none; color: #5f6368; font-weight: 500; font-size: 14px; cursor: pointer; padding: 6px 12px; border-radius: 4px;" onmouseover="this.style.background='#e8eaed'" onmouseout="this.style.background='none'">Cancel</button>
+                </div>
+            </div>
+        </div>
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-logo-container">
+                <div class="header-logo-icon">
+                    <i class="fa-solid fa-tractor"></i>
+                </div>
+                <div class="header-logo-text">
+                    <div class="logo-name">AgriRide</div>
+                    <div class="logo-desc translate-key" data-translate="subtitle"> Tractors, JCBs & Farm Machines</div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn notification-btn" onclick="showView('alerts')">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="badge-dot"></span>
+                </button>
+                <div class="profile-avatar-outline" onclick="showView('profile')" style="overflow:hidden;">
+                    <img id="header-profile-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:none;">
+                    <i class="fa-regular fa-user" id="header-profile-icon"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Top navigation tabs -->
+        <div class="top-tabs">
+            <div class="tab-item active" id="tab-home" onclick="showView('home')">
+                <i class="fa-solid fa-house"></i>
+                <span class="translate-key" data-translate="nav_home">Home</span>
+            </div>
+            <div class="tab-item" id="tab-bookings" onclick="showView('bookings')">
+                <i class="fa-regular fa-calendar"></i>
+                <span class="translate-key" data-translate="nav_bookings">Bookings</span>
+            </div>
+            <div class="tab-item" id="tab-alerts" onclick="showView('alerts')">
+                <i class="fa-regular fa-bell"></i>
+                <span class="translate-key" data-translate="nav_alerts">Alerts</span>
+            </div>
+            <div class="tab-item" id="tab-analytics" onclick="showView('analytics')">
+                <i class="fa-solid fa-chart-column"></i>
+                <span class="translate-key" data-translate="nav_analytics">Analytics</span>
+            </div>
+            <div class="tab-item" id="tab-profile" onclick="showView('profile')">
+                <i class="fa-regular fa-user"></i>
+                <span class="translate-key" data-translate="nav_profile">Profile</span>
+            </div>
+        </div>
+
+        <!-- Views Container -->
+        <div id="home-view">
+            <!-- Greeting Area -->
+            <section class="greeting-section">
+                <div class="greeting-text">
+                    <h1>Hello, Farmer <span class="wave">👋</span></h1>
+                    <p>What do you need today?</p>
+                </div>
+                <div class="weather-widget" onclick="fetchLocationAndWeather()" style="cursor: pointer;">
+                    <div class="weather-top">
+                        <span class="weather-icon" id="weather-icon">🌤️</span>
+                        <div class="weather-temp">
+                            <strong id="weather-temp-val">35°C</strong>
+                            <span id="weather-desc">Sunny</span>
+                        </div>
+                    </div>
+                    <div class="weather-location" id="weather-location-val">
+                        <i class="fa-solid fa-location-dot"></i> Erode, TN
+                    </div>
+                </div>
+            </section>
+            <!-- Search Bar -->
+            <section class="search-section">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Search machines, services..." onkeyup="filterMachines()">
+                    <button class="filter-btn"><i class="fa-solid fa-sliders"></i></button>
+                </div>
+            </section>
+            <!-- Quick Categories -->
+            <section class="mb-section">
+                <div class="section-header">
+                    <h2>Quick Categories</h2>
+                </div>
+                <div class="categories-grid">
+                    <div class="category-item" style="background-color: #f0fdf4;">
+                        <i class="fa-solid fa-tractor" style="font-size: 32px; color: #16a34a; margin-bottom: 4px;"></i>
+                        <span>Tractor</span>
+                    </div>
+                    <div class="category-item" style="background-color: #fef9c3;">
+                        <i class="fa-solid fa-wheat-awn" style="font-size: 32px; color: #ca8a04; margin-bottom: 4px;"></i>
+                        <span>Harvester</span>
+                    </div>
+                    <div class="category-item" style="background-color: #fefce8;">
+                        <i class="fa-solid fa-truck-pickup" style="font-size: 32px; color: #eab308; margin-bottom: 4px;"></i>
+                        <span>JCB</span>
+                    </div>
+                    
+                    <div class="category-item" style="background-color: #f3f4f6;">
+                        <i class="fa-solid fa-oil-well" style="font-size: 32px; color: #475569; margin-bottom: 4px;"></i>
+                        <span>Borewell</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Popular Machines -->
+            <section class="mb-section pb-24">
+                <div class="section-header">
+                    <h2>Popular Machines</h2>
+                </div>
+
+                <div class="machine-list">
+                    <!-- Machine Card 1 -->
+                    <div class="machine-card">
+                        <div class="machine-img-box">
+                            <img src="tractor.png" alt="Tractor">
+                        </div>
+                        <div class="machine-info">
+                            <div class="title-row">
+                                <h3>Tractor</h3>
+                                <button class="heart-btn"><i class="fa-regular fa-heart"></i></button>
+                            </div>
+                            <p class="desc">For plowing, cultivation and other farm work</p>
+                            <div class="machine-bottom">
+                                <button class="book-btn" onclick="location.href='booking.html?machine=Tractor'">Book</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Machine Card 2 -->
+                    <div class="machine-card">
+                        <div class="machine-img-box">
+                            <img src="jcb.png" alt="JCB">
+                        </div>
+                        <div class="machine-info">
+                            <div class="title-row">
+                                <h3>JCB</h3>
+                                <button class="heart-btn"><i class="fa-regular fa-heart"></i></button>
+                            </div>
+                            <p class="desc">For digging, loading and construction work</p>
+                            <div class="machine-bottom">
+                                <button class="book-btn" onclick="location.href='booking.html?machine=JCB'">Book</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Machine Card 3 -->
+                    <div class="machine-card">
+                        <div class="machine-img-box">
+                            <img src="harvester.png" alt="Harvester">
+                        </div>
+                        <div class="machine-info">
+                            <div class="title-row">
+                                <h3>Harvester</h3>
+                                <button class="heart-btn"><i class="fa-regular fa-heart"></i></button>
+                            </div>
+                            <p class="desc">For harvesting crops fast and efficiently</p>
+                            <div class="machine-bottom">
+                                <button class="book-btn" onclick="location.href='booking.html?machine=Harvester'">Book</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Machine Card 4 - Borewell -->
+                    <div class="machine-card">
+                        <div class="machine-img-box">
+                            <img src="borewell.png" alt="Borewell Machine">
+                        </div>
+                        <div class="machine-info">
+                            <div class="title-row">
+                                <h3>Borewell Machine</h3>
+                                <button class="heart-btn"><i class="fa-regular fa-heart"></i></button>
+                            </div>
+                            <p class="desc">For deep drilling and groundwater extraction</p>
+                            <div class="machine-bottom">
+                                <button class="book-btn" onclick="location.href='booking.html?machine=Borewell+Machine'">Book</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Promo Banner -->
+                    <div class="promo-banner">
+                        <div class="promo-content">
+                            <div class="promo-icon">
+                                <div class="calendar-icon-mock">
+                                    <i class="fa-regular fa-calendar-days"></i>
+                                    <div class="check-badge"><i class="fa-solid fa-check"></i></div>
+                                </div>
+                            </div>
+                            <div class="promo-text">
+                                <h3>Save More with<br>Advance Booking!</h3>
+                                <p>Book in advance and get up to 15% off on selected machines.</p>
+                            </div>
+                        </div>
+                        <button class="promo-btn" onclick="location.href='booking.html?machine=Tractor'">Book <i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Analytics View -->
+        <div id="analytics-view" style="display: none; padding: 16px;">
+            <!-- Analytics Banner -->
+            <div class="analytics-banner">
+                <div class="banner-text">
+                    <h2>ANALYTICS & <span style="color: var(--primary);">REPORTS</span></h2>
+                    <p>Real insights. Smarter decisions.<br>Stronger agriculture.</p>
+                    <div class="banner-line"></div>
+                </div>
+                <div class="banner-img">
+                    <img src="tractor.png" alt="Analytics">
+                </div>
+            </div>
+
+            <!-- Metrics Grid -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon" style="background-color: #f0fdf4; color: #16a34a;"><i class="fa-regular fa-calendar-check"></i></div>
+                    <p>Total Bookings</p>
+                    <h3 id="metric-bookings">0</h3>
+                    <div class="metric-trend text-green"><i class="fa-solid fa-caret-up"></i> 0% <span>vs last month</span></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon" style="background-color: #eff6ff; color: #3b82f6;"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                    <p>Total Revenue</p>
+                    <h3 id="metric-revenue">₹ 0</h3>
+                    <div class="metric-trend text-blue"><i class="fa-solid fa-caret-up"></i> 0% <span>vs last month</span></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon" style="background-color: #faf5ff; color: #a855f7;"><i class="fa-regular fa-clock"></i></div>
+                    <p>Total Hours Worked</p>
+                    <h3 id="metric-hours">0 h</h3>
+                    <div class="metric-trend text-purple"><i class="fa-solid fa-caret-up"></i> 0% <span>vs last month</span></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon" style="background-color: #f0fdfa; color: #14b8a6;"><i class="fa-solid fa-seedling"></i></div>
+                    <p>Total Acres Worked</p>
+                    <h3 id="metric-acres">0</h3>
+                    <div class="metric-trend text-teal"><i class="fa-solid fa-caret-up"></i> 0% <span>vs last month</span></div>
+                </div>
+            </div>
+
+            <div class="charts-row">
+                <div class="chart-card flex-1">
+                    <div class="chart-header">
+                        <h4>BOOKINGS OVER TIME</h4>
+                        <span class="chart-filter" onclick="openDateFilter('bookings')" style="cursor:pointer; user-select:none;" id="filter-label-bookings">This Year <i class="fa-solid fa-caret-down" style="pointer-events:none;"></i></span>
+                    </div>
+                    <div class="mock-line-chart" onclick="showGraphDetails('line')" style="cursor: pointer;"></div>
+                </div>
+                <div class="chart-card flex-1">
+                    <div class="chart-header">
+                        <h4>TOP MACHINES</h4>
+                        <span class="chart-filter">This Year <i class="fa-solid fa-caret-down"></i></span>
+                    </div>
+                    <div class="mock-donut-chart-container" onclick="showGraphDetails('donut')" style="cursor: pointer;">
+                        <div class="donut-chart-circle">
+                            <div class="donut-center">
+                                <strong>124</strong>
+                                <span>Total</span>
+                            </div>
+                        </div>
+                        <div class="donut-legend">
+                            <div class="legend-item"><span class="dot" style="background:#16a34a;"></span>tractor </div>
+                            <div class="legend-item"><span class="dot" style="background:#facc15;"></span>jcb </div>
+                            <div class="legend-item"><span class="dot" style="background:#3b82f6;"></span>borewell</div>
+                            <div class="legend-item"><span class="dot" style="background:#a855f7;"></span>haravesting</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h4>REVENUE OVER TIME</h4>
+                    <span class="chart-filter" onclick="openDateFilter('revenue')" style="cursor:pointer; user-select:none;" id="filter-label-revenue">This Year <i class="fa-solid fa-caret-down"></i></span>
+                </div>
+                <div class="revenue-chart-top">
+                    <div style="color:var(--primary); font-size:18px; font-weight:700;">₹ 78,450</div>
+                    <div style="font-size:10px; color:var(--text-muted);">Total Revenue</div>
+                    <div class="metric-trend text-green" style="margin-top:4px;"><i class="fa-solid fa-caret-up"></i> 22.5% <span>vs last month</span></div>
+                </div>
+                <div class="mock-bar-chart" id="revenue-bar-chart" onclick="showGraphDetails('bar')" style="cursor: pointer;">
+                    <div class="bar-col"><div class="bar" id="bar-0" style="height:10%;"></div><span id="bar-label-0">Jan</span></div>
+                    <div class="bar-col"><div class="bar" id="bar-1" style="height:10%;"></div><span id="bar-label-1">Feb</span></div>
+                    <div class="bar-col"><div class="bar" id="bar-2" style="height:10%;"></div><span id="bar-label-2">Mar</span></div>
+                    <div class="bar-col"><div class="bar" id="bar-3" style="height:10%;"></div><span id="bar-label-3">Apr</span></div>
+                    <div class="bar-col"><div class="bar" id="bar-4" style="height:10%;"></div><span id="bar-label-4">May</span></div>
+                    <div class="bar-col"><div class="bar" id="bar-5" style="height:10%;"></div><span id="bar-label-5">Jun</span></div>
+                    <div class="bar-col"><div class="bar" id="bar-6" style="height:10%;"></div><span id="bar-label-6">Jul</span></div>
+                    <div class="bar-col"><div class="bar" id="bar-7" style="height:10%;"></div><span id="bar-label-7">Aug</span></div>
+                    <div class="bar-col"><div class="bar" id="bar-8" style="height:10%;"></div><span id="bar-label-8">Sep</span></div>
+                    <div class="bar-col"><div class="bar" id="bar-9" style="height:10%;"></div><span id="bar-label-9">Oct</span></div>
+                    <div class="bar-col"><div class="bar" id="bar-10" style="height:10%;"></div><span id="bar-label-10">Nov</span></div>
+                    <div class="bar-col"><div class="bar" id="bar-11" style="height:10%;"></div><span id="bar-label-11">Dec</span></div>
+                </div>
+            </div>
+
+                <div class="chart-card">
+                <h4 class="mb-3" style="font-size: 11px; font-weight: 700;">RECENT INSIGHTS</h4>
+                <div class="insight-list" id="insights-container">
+                    <div style="text-align:center; padding:20px; color:var(--text-muted); font-size:12px;">
+                        <i class="fa-solid fa-chart-simple" style="font-size:20px; margin-bottom:8px; display:block;"></i>
+                        No insights yet. Make a booking to see data.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bookings View -->
+        <div id="bookings-view" style="display: none; padding: 16px;">
+            <h2 class="bookings-title translate-key" data-translate="nav_bookings" style="font-size: 20px; font-weight: 700; margin-bottom: 16px;">Bookings</h2>
+            <div class="booking-tabs">
+                <span class="booking-tab active" onclick="filterBookings('all', this)">All</span>
+                <span class="booking-tab" onclick="filterBookings('active', this)">Active</span>
+                <span class="booking-tab" onclick="filterBookings('completed', this)">Completed</span>
+            </div>
+
+            <div class="bookings-list" id="bookings-list-container">
+                <!-- Bookings will be dynamically injected here -->
+            </div>
+        </div>
+
+        <!-- Alerts View -->
+        <div id="alerts-view" style="display: none; padding: 16px;">
+            <div class="alerts-header">
+                <div>
+                    <h2 class="alerts-title">Notifications</h2>
+                    <p class="alerts-subtitle">Updates regarding your ongoing orders & exclusive promotions</p>
+                </div>
+                <button class="alerts-clear-btn" onclick="clearAllNotifications()">Clear All</button>
+            </div>
+
+            <div class="alerts-filter-row">
+                <button class="alerts-filter active">All <span>1</span></button>
+                <button class="alerts-filter">Bookings</button>
+                <button class="alerts-filter">Alerts</button>
+                <button class="alerts-filter">Promotions</button>
+            </div>
+            <div class="notifications-list" id="notifications-list-container"></div>
+        </div>
+
+
+        <!-- Profile View -->
+        <div id="profile-view" style="display: none;">
+            <!-- Profile Banner -->
+            <div class="profile-header-card">
+                <div class="profile-header-info">
+                    <h1 class="translate-key" data-translate="profile_title">My Profile</h1>
+                    <p class="translate-key" data-translate="profile_subtitle">Manage your credentials, preferences & settings</p>
+                </div>
+                <div class="profile-header-img" onclick="document.getElementById('profile-img-upload').click()" style="cursor: pointer; position: relative; background: #e8f5e9; display: flex; align-items: center; justify-content: center;">
+                    <input type="file" id="profile-img-upload" style="display: none;" accept="image/*" onchange="previewProfileImage(event)">
+                    <img id="profile-banner-img" alt="Profile User" style="display: none; width: 100%; height: 100%; object-fit: cover;">
+                    <i class="fa-solid fa-user" id="profile-banner-placeholder" style="font-size: 24px; color: #166534;"></i>
+                    <div style="position:absolute; bottom:0; width:100%; height:30%; background:rgba(0,0,0,0.5); display:flex; justify-content:center; align-items:center; color:white; font-size:10px;">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Farmer Partner Info Card -->
+            <div class="profile-container">
+
+
+                <!-- Personal Info Section Card -->
+                <div class="profile-section-card">
+                    <!-- Full Name Row -->
+                    <div class="profile-item-row" onclick="openEditModal('name')">
+                        <div class="profile-item-left" style="flex-shrink: 0;">
+                            <i class="fa-regular fa-user item-icon"></i>
+                            <span class="profile-item-label translate-key" data-translate="full_name">Full Name</span>
+                        </div>
+                        <div class="profile-item-right">
+                            <span class="profile-item-value" id="profile-val-name">Enter Name</span>
+                            <i class="fa-solid fa-chevron-right chevron-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- Phone Number Row -->
+                    <div class="profile-item-row" onclick="openEditModal('phone')">
+                        <div class="profile-item-left">
+                            <i class="fa-solid fa-phone item-icon"></i>
+                            <span class="profile-item-label translate-key" data-translate="phone_number">Phone Number</span>
+                        </div>
+                        <div class="profile-item-right">
+                            <span class="profile-item-value" id="profile-val-phone">9876543210</span>
+                            <i class="fa-solid fa-chevron-right chevron-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- Email Address Row -->
+                    <div class="profile-item-row" onclick="openEditModal('email')">
+                        <div class="profile-item-left">
+                            <i class="fa-regular fa-envelope item-icon"></i>
+                            <span class="profile-item-label translate-key" data-translate="email_address">Email Address</span>
+                        </div>
+                        <div class="profile-item-right">
+                            <span class="profile-item-value" id="profile-val-email">kumaravel@gmail.com</span>
+                            <i class="fa-solid fa-chevron-right chevron-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- Farm Address Row -->
+                    <div class="profile-item-row align-start" onclick="openEditModal('address')">
+                        <div class="profile-item-left">
+                            <i class="fa-solid fa-location-dot item-icon"></i>
+                            <span class="profile-item-label translate-key" data-translate="farm_address">Farm Address</span>
+                        </div>
+                        <div class="profile-item-right-address">
+                            <span class="profile-item-value multiline-val" id="profile-val-address">12/4, Thirumangalam Village, Tiruchirappalli, Tamil Nadu - 620102</span>
+                            <i class="fa-solid fa-chevron-right chevron-icon"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preferences Section Card -->
+                <h3 class="profile-group-title">
+                    <i class="fa-solid fa-gear group-title-icon"></i>
+                    <span class="translate-key" data-translate="preferences">Preferences</span>
+                </h3>
+                <div class="profile-section-card">
+                    <!-- Language Row -->
+                    <div class="profile-item-row" onclick="openLanguageModal()">
+                        <div class="profile-item-left">
+                            <i class="fa-solid fa-globe item-icon"></i>
+                            <span class="profile-item-label translate-key" data-translate="language">Language</span>
+                        </div>
+                        <div class="profile-item-right">
+                            <span class="profile-item-value highlight-green" id="profile-val-lang">English</span>
+                            <i class="fa-solid fa-chevron-right chevron-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- Units Row -->
+                    <div class="profile-item-row" onclick="openUnitsModal()">
+                        <div class="profile-item-left">
+                            <i class="fa-solid fa-ruler item-icon"></i>
+                            <span class="profile-item-label translate-key" data-translate="units">Units</span>
+                        </div>
+                        <div class="profile-item-right">
+                            <span class="profile-item-value highlight-green" id="profile-val-units">Metric (km, ha)</span>
+                            <i class="fa-solid fa-chevron-right chevron-icon"></i>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <!-- Account Actions -->
+                <button class="booking-item-btn btn-sec-small" style="width: 100%; border-color: #fca5a5 !important; color: #ef4444; margin-top: 10px; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.02);" onclick="logoutUser()">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> <span class="translate-key" data-translate="logout">Logout</span>
+                </button>
+
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <a href="javascript:void(0)" class="nav-item active" id="nav-home" onclick="showView('home')">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+            <a href="javascript:void(0)" class="nav-item" id="nav-bookings" onclick="showView('bookings')">
+                <i class="fa-regular fa-calendar"></i>
+                <span>Bookings</span>
+            </a>
+            <a href="javascript:void(0)" class="nav-item" id="nav-alerts" onclick="showView('alerts')">
+                <i class="fa-regular fa-bell"></i>
+                <span>Alerts</span>
+            </a>
+            <a href="javascript:void(0)" class="nav-item" id="nav-analytics" onclick="showView('analytics')">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="javascript:void(0)" class="nav-item" id="nav-profile" onclick="showView('profile')">
+                <i class="fa-regular fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Toast Success Notice -->
+    <div id="toast-notice" class="toast-notice">
+        <i class="fa-solid fa-circle-check toast-icon"></i>
+        <span id="toast-msg">Updated successfully</span>
+    </div>
+
+    <!-- Modal System Overlay -->
+    <div id="modal-overlay" class="modal-overlay" onclick="closeAllModals()"></div>
+
+    <!-- ── EDIT PROFILE BOTTOM SHEET ── -->
+    <div id="modal-edit-info" class="bottom-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+            <h3 id="edit-modal-title">Edit Details</h3>
+            <button class="sheet-close-btn" onclick="closeAllModals()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="sheet-body">
+            <label class="sheet-input-label" id="edit-input-label">VALUE</label>
+            <div id="edit-input-container">
+                <input type="text" id="edit-modal-input" class="form-input" placeholder="Enter value">
+            </div>
+            <button class="sheet-save-btn" onclick="saveEditModal()">
+                <i class="fa-solid fa-check"></i> Save Changes
+            </button>
+        </div>
+    </div>
+
+    <!-- ── LANGUAGE SELECTION BOTTOM SHEET ── -->
+    <div id="modal-language" class="bottom-sheet lang-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+            <h3>🌐 Select Language</h3>
+            <button class="sheet-close-btn" onclick="closeAllModals()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <p style="font-size:11px;color:var(--text-muted);padding: 0 16px 12px;margin:0;">Choose your preferred language. The entire app will switch instantly.</p>
+        <div class="lang-grid">
+            <div class="lang-item" id="lang-item-en" onclick="setLanguage('en')">
+                <span class="lang-flag">🇬🇧</span>
+                <div class="lang-names"><strong>English</strong><span>English</span></div>
+                <i class="fa-solid fa-circle-check lang-check" id="check-lang-en"></i>
+            </div>
+            <div class="lang-item" id="lang-item-ta" onclick="setLanguage('ta')">
+                <span class="lang-flag">🇮🇳</span>
+                <div class="lang-names"><strong>தமிழ்</strong><span>Tamil</span></div>
+                <i class="fa-solid fa-circle-check lang-check" id="check-lang-ta"></i>
+            </div>
+            <div class="lang-item" id="lang-item-hi" onclick="setLanguage('hi')">
+                <span class="lang-flag">🇮🇳</span>
+                <div class="lang-names"><strong>हिन्दी</strong><span>Hindi</span></div>
+                <i class="fa-solid fa-circle-check lang-check" id="check-lang-hi"></i>
+            </div>
+            <div class="lang-item" id="lang-item-te" onclick="setLanguage('te')">
+                <span class="lang-flag">🇮🇳</span>
+                <div class="lang-names"><strong>తెలుగు</strong><span>Telugu</span></div>
+                <i class="fa-solid fa-circle-check lang-check" id="check-lang-te"></i>
+            </div>
+            <div class="lang-item" id="lang-item-kn" onclick="setLanguage('kn')">
+                <span class="lang-flag">🇮🇳</span>
+                <div class="lang-names"><strong>ಕನ್ನಡ</strong><span>Kannada</span></div>
+                <i class="fa-solid fa-circle-check lang-check" id="check-lang-kn"></i>
+            </div>
+            <div class="lang-item" id="lang-item-ml" onclick="setLanguage('ml')">
+                <span class="lang-flag">🇮🇳</span>
+                <div class="lang-names"><strong>മലയാളം</strong><span>Malayalam</span></div>
+                <i class="fa-solid fa-circle-check lang-check" id="check-lang-ml"></i>
+            </div>
+            <div class="lang-item" id="lang-item-mr" onclick="setLanguage('mr')">
+                <span class="lang-flag">🇮🇳</span>
+                <div class="lang-names"><strong>मराठी</strong><span>Marathi</span></div>
+                <i class="fa-solid fa-circle-check lang-check" id="check-lang-mr"></i>
+            </div>
+            <div class="lang-item" id="lang-item-bn" onclick="setLanguage('bn')">
+                <span class="lang-flag">🇮🇳</span>
+                <div class="lang-names"><strong>বাংলা</strong><span>Bengali</span></div>
+                <i class="fa-solid fa-circle-check lang-check" id="check-lang-bn"></i>
+            </div>
+            <div class="lang-item" id="lang-item-pa" onclick="setLanguage('pa')">
+                <span class="lang-flag">🇮🇳</span>
+                <div class="lang-names"><strong>ਪੰਜਾਬੀ</strong><span>Punjabi</span></div>
+                <i class="fa-solid fa-circle-check lang-check" id="check-lang-pa"></i>
+            </div>
+            <div class="lang-item" id="lang-item-gu" onclick="setLanguage('gu')">
+                <span class="lang-flag">🇮🇳</span>
+                <div class="lang-names"><strong>ગુજરાતી</strong><span>Gujarati</span></div>
+                <i class="fa-solid fa-circle-check lang-check" id="check-lang-gu"></i>
+            </div>
+            <div class="lang-item" id="lang-item-ur" onclick="setLanguage('ur')">
+                <span class="lang-flag">🇮🇳</span>
+                <div class="lang-names"><strong>اردو</strong><span>Urdu</span></div>
+                <i class="fa-solid fa-circle-check lang-check" id="check-lang-ur"></i>
+            </div>
+            <div class="lang-item" id="lang-item-or" onclick="setLanguage('or')">
+                <span class="lang-flag">🇮🇳</span>
+                <div class="lang-names"><strong>ଓଡ଼ିଆ</strong><span>Odia</span></div>
+                <i class="fa-solid fa-circle-check lang-check" id="check-lang-or"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── UNITS SELECTION BOTTOM SHEET ── -->
+    <div id="modal-units" class="bottom-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+            <h3>📐 Measurement Units</h3>
+            <button class="sheet-close-btn" onclick="closeAllModals()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="sheet-body">
+            <div class="lang-item" onclick="setUnits('Metric')">
+                <span class="lang-flag">📏</span>
+                <div class="lang-names"><strong>Metric</strong><span>km, hectare, litre</span></div>
+                <i class="fa-solid fa-circle-check lang-check" id="check-unit-metric"></i>
+            </div>
+            <div class="lang-item" onclick="setUnits('Imperial')" style="margin-top:8px;">
+                <span class="lang-flag">📐</span>
+                <div class="lang-names"><strong>Imperial</strong><span>miles, acres, gallon</span></div>
+                <i class="fa-solid fa-circle-check lang-check" id="check-unit-imperial"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── NOTIFICATIONS SHEET ── -->
+    <div id="modal-notifications" class="bottom-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+            <h3>🔔 Notification Settings</h3>
+            <button class="sheet-close-btn" onclick="closeAllModals()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="sheet-body">
+            <div class="notif-toggle-row">
+                <span>Booking Updates</span>
+                <label class="switch"><input type="checkbox" id="notif-toggle-bookings" checked onchange="toggleSetting('bookings')"><span class="slider round"></span></label>
+            </div>
+            <div class="notif-toggle-row">
+                <span>Promotions & Offers</span>
+                <label class="switch"><input type="checkbox" id="notif-toggle-promotions" onchange="toggleSetting('promotions')"><span class="slider round"></span></label>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── TEXT VIEW (Privacy / Terms) SHEET ── -->
+    <div id="modal-text-view" class="bottom-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+            <h3 id="text-sheet-title">Document</h3>
+            <button class="sheet-close-btn" onclick="closeAllModals()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="sheet-body" id="text-sheet-body" style="font-size:13px;line-height:1.7;color:var(--text-muted);"></div>
+    </div>
+
+    <!-- ── PASSWORD SHEET ── -->
+    <div id="modal-password" class="bottom-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+            <h3>🔒 Change Password</h3>
+            <button class="sheet-close-btn" onclick="closeAllModals()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="sheet-body">
+            <div id="password-error-message" style="display:none;color:#ef4444;font-size:12px;margin-bottom:8px;"></div>
+            <label class="sheet-input-label">CURRENT PASSWORD</label>
+            <input type="password" id="pw-current" class="form-input" placeholder="••••••••" style="margin-bottom:12px;">
+            <label class="sheet-input-label">NEW PASSWORD</label>
+            <input type="password" id="pw-new" class="form-input" placeholder="••••••••" style="margin-bottom:12px;">
+            <label class="sheet-input-label">CONFIRM NEW PASSWORD</label>
+            <input type="password" id="pw-confirm" class="form-input" placeholder="••••••••" style="margin-bottom:16px;">
+            <button class="sheet-save-btn" onclick="savePassword()"><i class="fa-solid fa-lock"></i> Update Password</button>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+    <!-- ── DATE FILTER SHEET ── -->
+    <div id="modal-date-filter" class="bottom-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+            <h3>📅 Select Date Range</h3>
+            <button class="sheet-close-btn" onclick="closeAllModals()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="sheet-body">
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">Choose a period to filter your analytics data.</p>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <button class="sheet-save-btn" style="background:#f0fdf4; color:#166534; border:1px solid #d1fae5;" onclick="applyDateFilter('This Week')">📆 This Week</button>
+                <button class="sheet-save-btn" style="background:#f0fdf4; color:#166534; border:1px solid #d1fae5;" onclick="applyDateFilter('This Month')">📅 This Month</button>
+                <button class="sheet-save-btn" style="background:#f0fdf4; color:#166534; border:1px solid #d1fae5;" onclick="applyDateFilter('This Year')">🗓️ This Year</button>
+                <div style="border-top:1px solid var(--border-color); padding-top:12px; margin-top:4px;">
+                    <label style="font-size:11px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:8px;">CUSTOM RANGE</label>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <input type="date" id="filter-date-from" class="form-input" style="flex:1; font-size:12px; padding:10px;" />
+                        <span style="color:var(--text-muted); font-size:12px;">to</span>
+                        <input type="date" id="filter-date-to" class="form-input" style="flex:1; font-size:12px; padding:10px;" />
+                    </div>
+                    <button class="sheet-save-btn" style="margin-top:10px;" onclick="applyCustomDateFilter()"><i class="fa-solid fa-check"></i> Apply</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── CANCEL BOOKING SHEET ── -->
+
+    <div id="modal-cancel-booking" class="bottom-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+            <h3>🚫 Cancel Booking</h3>
+            <button class="sheet-close-btn" onclick="closeAllModals()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="sheet-body">
+            <p style="font-size: 13px; color: var(--text-muted); margin-top: 0; margin-bottom: 16px;">Please let us know why you are canceling this booking. This helps us improve our service.</p>
+            
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+                <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text-main); font-weight: 500;">
+                    <input type="radio" name="cancel-reason" value="Changed my mind" checked style="accent-color: var(--primary);"> I changed my mind
+                </label>
+                <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text-main); font-weight: 500;">
+                    <input type="radio" name="cancel-reason" value="Booked by mistake" style="accent-color: var(--primary);"> Booked by mistake
+                </label>
+                <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text-main); font-weight: 500;">
+                    <input type="radio" name="cancel-reason" value="Schedule conflict" style="accent-color: var(--primary);"> Schedule conflict
+                </label>
+                <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text-main); font-weight: 500;">
+                    <input type="radio" name="cancel-reason" value="Found another alternative" style="accent-color: var(--primary);"> Found another alternative
+                </label>
+            </div>
+
+            <button class="sheet-save-btn" style="background: #fef2f2; color: #ef4444; box-shadow: none; border: 1px solid #fca5a5;" onclick="confirmCancellation()">
+                Cancel Booking
+            </button>
+        </div>
+    </div>
+
+    <!-- ── BOOKING DETAILS SHEET ── -->
+    <div id="modal-booking-details" class="bottom-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+            <h3>📑 Booking Details</h3>
+            <button class="sheet-close-btn" onclick="closeAllModals()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="sheet-body" style="padding-top: 8px;">
+            <div style="background: #f9fafb; border: 1px solid var(--border-color); border-radius: 12px; padding: 16px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <span style="font-size: 10px; font-weight: 700; color: var(--text-muted);">BOOKING ID</span>
+                    <strong id="detail-id" style="font-size: 13px; color: var(--primary);">AR-0000</strong>
+                </div>
+                
+                <h3 id="detail-machine" style="font-size: 16px; font-weight: 800; margin: 0 0 4px;">Tractor</h3>
+                <p id="detail-date" style="font-size: 12px; color: var(--text-muted); margin: 0 0 16px;">Date & Time</p>
+                
+                <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--border-color); padding-top: 12px;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="font-size: 12px; color: var(--text-muted);">Location</span>
+                        <span id="detail-address" style="font-size: 12px; font-weight: 600; text-align: right;">Address</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="font-size: 12px; color: var(--text-muted);">Duration</span>
+                        <span id="detail-duration" style="font-size: 12px; font-weight: 600;">1 Day</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="font-size: 12px; color: var(--text-muted);">Crop Type</span>
+                        <span id="detail-crop" style="font-size: 12px; font-weight: 600;">None</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="font-size: 12px; color: var(--text-muted);">Operator</span>
+                        <span id="detail-operator" style="font-size: 12px; font-weight: 600;">Included</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="font-size: 12px; color: var(--text-muted);">Land Size</span>
+                        <span id="detail-land" style="font-size: 12px; font-weight: 600;">1 Acre</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="sheet-save-btn" onclick="closeAllModals()">Close</button>
+        </div>
+    </div>
+    <!-- Booking Full-Screen Overlay -->
+    <div id="booking-overlay" class="booking-overlay">
+        <!-- Header -->
+        <div class="booking-overlay-header">
+            <button class="booking-back-btn" onclick="closeBookingModal()">
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <div class="booking-header-brand">
+                <i class="fa-solid fa-tractor" style="color: var(--primary); font-size:18px;"></i>
+                <span class="booking-brand-name">AgriRide</span>
+            </div>
+            <button class="booking-notif-btn" onclick="closeBookingModal(); showView('alerts');">
+                <i class="fa-regular fa-bell"></i>
+                <span class="booking-notif-dot"></span>
+            </button>
+        </div>
+
+        <!-- Scrollable Body -->
+        <div class="booking-overlay-body">
+            <!-- Hero Row -->
+            <div class="booking-hero-row">
+                <div class="booking-hero-text">
+                    <h2 class="booking-hero-title">Book a Farm Machine</h2>
+                    <p class="booking-hero-sub">Fill in the details below to book your required machinery.</p>
+                </div>
+                <div class="booking-hero-img" id="booking-hero-img-wrap">
+                    <img id="booking-machine-img" src="tractor.png" alt="Machine">
+                </div>
+            </div>
+
+            <!-- Machine Type -->
+            <div class="booking-field-group">
+                <label class="booking-field-label">Machine Type</label>
+                <div class="booking-select-wrap">
+                    <select id="booking-machine-type" class="booking-select" onchange="onBookingMachineChange()">
+                        <option value="Tractor" data-icon="fa-tractor" data-img="tractor.png">🚜  Tractor</option>
+                        <option value="JCB" data-icon="fa-truck-pickup" data-img="jcb.png">🏗️  JCB</option>
+                        <option value="Harvester" data-icon="fa-wheat-awn" data-img="harvester.png">🌾  Harvester</option>
+                        <option value="Borewell Machine" data-icon="fa-oil-well" data-img="borewell.png">🔩  Borewell Machine</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down booking-select-arrow"></i>
+                </div>
+            </div>
+
+            <!-- Date & Time -->
+            <div class="booking-row-2col">
+                <div class="booking-field-group">
+                    <label class="booking-field-label">Date</label>
+                    <div class="booking-input-wrap">
+                        <i class="fa-regular fa-calendar booking-input-icon"></i>
+                        <input type="date" id="booking-date" class="booking-input booking-input-icon-pad">
+                    </div>
+                </div>
+                <div class="booking-field-group">
+                    <label class="booking-field-label">Time</label>
+                    <div class="booking-input-wrap">
+                        <i class="fa-regular fa-clock booking-input-icon"></i>
+                        <input type="time" id="booking-time" class="booking-input booking-input-icon-pad">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Duration -->
+            <div class="booking-field-group">
+                <label class="booking-field-label">Duration</label>
+                <div class="booking-duration-row" id="booking-duration-row">
+                    <button class="duration-pill" onclick="selectDuration(this)" data-val="4 Hours">4 Hours</button>
+                    <button class="duration-pill active" onclick="selectDuration(this)" data-val="1 Day">1 Day</button>
+                    <button class="duration-pill" onclick="selectDuration(this)" data-val="2 Days">2 Days</button>
+                    <button class="duration-pill" onclick="selectDuration(this)" data-val="3 Days">3 Days</button>
+                    <button class="duration-pill" onclick="selectDuration(this)" data-val="Weekly">Weekly</button>
+                </div>
+            </div>
+
+            <!-- Phone & Address -->
+            <div class="booking-row-2col">
+                <div class="booking-field-group">
+                    <label class="booking-field-label">Phone Number</label>
+                    <div class="booking-input-wrap">
+                        <i class="fa-solid fa-phone booking-input-icon"></i>
+                        <input type="tel" id="booking-phone" class="booking-input booking-input-icon-pad" placeholder="+91 98765 43210">
+                    </div>
+                </div>
+                <div class="booking-field-group">
+                    <label class="booking-field-label">Farm Address</label>
+                    <div class="booking-input-wrap">
+                        <i class="fa-solid fa-location-dot booking-input-icon"></i>
+                        <input type="text" id="booking-address" class="booking-input booking-input-icon-pad" placeholder="Enter full address">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Operator Needed -->
+            <div class="booking-field-group">
+                <label class="booking-field-label">Operator Needed</label>
+                <div class="booking-operator-card">
+                    <div class="booking-operator-text">
+                        <span class="booking-operator-title">Include Operator</span>
+                        <span class="booking-operator-sub">An experienced operator will be assigned</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="booking-operator-toggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="booking-trust-row">
+                <div class="trust-badge">
+                    <i class="fa-solid fa-shield-halved trust-icon" style="color:#1D7C33;"></i>
+                    <span class="trust-title">Verified Machines</span>
+                    <span class="trust-sub">100% Trusted</span>
+                </div>
+                <div class="trust-badge">
+                    <i class="fa-solid fa-indian-rupee-sign trust-icon" style="color:#1D7C33;"></i>
+                    <span class="trust-title">Best Value</span>
+                    <span class="trust-sub">Affordable Rates</span>
+                </div>
+                <div class="trust-badge">
+                    <i class="fa-solid fa-bolt trust-icon" style="color:#1D7C33;"></i>
+                    <span class="trust-title">Quick Booking</span>
+                    <span class="trust-sub">Save Time</span>
+                </div>
+                <div class="trust-badge">
+                    <i class="fa-solid fa-headset trust-icon" style="color:#1D7C33;"></i>
+                    <span class="trust-title">24/7 Support</span>
+                    <span class="trust-sub">We're Here</span>
+                </div>
+            </div>
+
+            <!-- CTA Button -->
+            <button class="booking-confirm-btn" onclick="submitBooking()">
+                Review &amp; Confirm Booking &nbsp;<i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Core App Logic -->
+    <script>
+        // Language translation dictionary
+        const translations = {
+            en: {
+                subtitle: "Rapido for Tractors, JCBs & Farm Machines",
+                nav_home: "Home",
+                nav_bookings: "Bookings",
+                nav_alerts: "Alerts",
+                nav_analytics: "Analytics",
+                nav_profile: "Profile",
+                profile_title: "My Profile",
+                profile_subtitle: "Manage your credentials, preferences & settings",
+                registered_farmer: "REGISTERED FARMER PARTNER",
+                full_name: "Full Name",
+                phone_number: "Phone Number",
+                email_address: "Email Address",
+                farm_address: "Farm Address",
+                preferences: "Preferences",
+                notification_settings: "Notification Settings",
+                language: "Language",
+                units: "Units",
+                privacy_policy: "Privacy Policy",
+                account: "Account",
+                change_password: "Change Password",
+                logout: "Logout",
+                terms_conditions: "Terms & Conditions"
+            },
+            ta: {
+                subtitle: "டிராக்டர்கள், ஜேசிபிகள் மற்றும் விவசாய இயந்திரங்களுக்கான ரேபிடோ",
+                nav_home: "முகப்பு",
+                nav_bookings: "பதிவுகள்",
+                nav_alerts: "அறிவிப்புகள்",
+                nav_analytics: "பகுப்பாய்வு",
+                nav_profile: "சுயவிவரம்",
+                profile_title: "என் சுயவிவரம்",
+                profile_subtitle: "உங்கள் சான்றுகள், விருப்பங்கள் & அமைப்புகளை நிர்வகிக்கவும்",
+                registered_farmer: "பதிவுசெய்யப்பட்ட விவசாயி கூட்டாளி",
+                full_name: "முழு பெயர்",
+                phone_number: "தொலைபேசி எண்",
+                email_address: "மின்னஞ்சல் முகவரி",
+                farm_address: "விவசாய முகவரி",
+                preferences: "விருப்பத்தேர்வுகள்",
+                notification_settings: "அறிவிப்பு அமைப்புகள்",
+                language: "மொழி",
+                units: "அலகுகள்",
+                privacy_policy: "தனியுரிமைக் கொள்கை",
+                account: "கணக்கு",
+                change_password: "கடவுச்சொல்லை மாற்றவும்",
+                logout: "வெளியேறு",
+                terms_conditions: "விதிமுறைகள் மற்றும் நிபந்தனைகள்"
+            },
+            hi: {
+                subtitle: "ट्रैक्टर, जेसीबी और कृषि मशीनों के लिए रैपिडो",
+                nav_home: "होम",
+                nav_bookings: "बुकिंग्स",
+                nav_alerts: "अलर्ट्स",
+                nav_analytics: "विश्लेषण",
+                nav_profile: "प्रोफ़ाइल",
+                profile_title: "मेरी प्रोफ़ाइल",
+                profile_subtitle: "अपनी साख, प्राथमिकताओं और सेटिंग्स को प्रबंधित करें",
+                registered_farmer: "पंजीकृत किसान भागीदार",
+                full_name: "पूरा नाम",
+                phone_number: "फ़ोन नंबर",
+                email_address: "ईमेल पता",
+                farm_address: "फार्म का पता",
+                preferences: "प्राथमिकताएं",
+                notification_settings: "अधिसूचना सेटिंग्स",
+                language: "भाषा",
+                units: "इकाइयाँ",
+                privacy_policy: "गोपनीयता नीति",
+                account: "खाता",
+                change_password: "पासवर्ड बदलें",
+                logout: "लॉग आउट",
+                terms_conditions: "नियम और शर्तें"
+            }
+        };
+
+        // User-specific localStorage Namespace Helper
+        function getUserKey(baseKey) {
+            const globalKeys = ['agriride_current_user', 'agriride_is_logged_in'];
+            if (globalKeys.includes(baseKey)) {
+                return baseKey;
+            }
+            const currentUser = localStorage.getItem('agriride_current_user');
+            if (currentUser) {
+                return `${baseKey}_${currentUser}`;
+            }
+            return baseKey;
+        }
+
+        const db = {
+            getItem: (key) => localStorage.getItem(getUserKey(key)),
+            setItem: (key, val) => localStorage.setItem(getUserKey(key), val),
+            removeItem: (key) => localStorage.removeItem(getUserKey(key))
+        };
+
+        // UI State Configuration
+        let currentLanguage = db.getItem('agriride_lang') || 'en';
+        let currentUnits = db.getItem('agriride_units') || 'Metric';
+        let profileData = {
+            name: db.getItem('agriride_name') || '',
+            phone: db.getItem('agriride_phone') || '',
+            email: db.getItem('agriride_email') || '',
+            address: db.getItem('agriride_address') || ''
+        };
+        let activeEditField = null;
+
+        // Initialize App on DOM Load
+        window.addEventListener('DOMContentLoaded', () => {
+            // Apply loaded language and preference values
+            applyTranslations();
+            updateProfileUI();
+
+            // Check matching items in selector popups
+            updateLanguageCheckmarks();
+            updateUnitsCheckmarks();
+
+            // Render Bookings from local storage
+            renderBookings();
+            
+            // Update Analytics
+            updateAnalytics();
+
+            // Render Notifications from local storage
+            renderNotifications();
+            
+            // Handle Splash & Auth flow
+            const isLoggedIn = db.getItem('agriride_is_logged_in');
+            const urlParams = new URLSearchParams(window.location.search);
+            const targetView = urlParams.get('view') || 'home';
+            const skipSplash = urlParams.get('nosplash') === '1';
+            
+            // Splash screen progress animation
+            const splashEl = document.getElementById('splash-view');
+            const progressEl = document.getElementById('splash-progress');
+            const pctEl = document.getElementById('splash-percentage');
+            let w = 0;
+
+            if (skipSplash) {
+                // Coming back from booking-confirm — skip splash & auth, go straight to target view
+                splashEl.style.display = 'none';
+                if (isLoggedIn === 'true') {
+                    showView(targetView);
+                } else {
+                    showAuthPage('login', false);
+                }
+            } else if (splashEl && progressEl) {
+                const splashInterval = setInterval(() => {
+                    w += 0.5;
+                    progressEl.style.width = Math.min(w, 100) + '%';
+                    if (pctEl) pctEl.innerText = Math.min(Math.floor(w), 100) + '%';
+                    if (w >= 100) {
+                        clearInterval(splashInterval);
+                        
+                        // Setup the proper view behind splash BEFORE fading out
+                        showAuthPage('login', false);
+                        
+                        // Fade out splash slowly
+                        splashEl.style.transition = 'opacity 1.2s ease-in-out';
+                        splashEl.style.opacity = '0';
+                        setTimeout(() => {
+                            splashEl.style.display = 'none';
+                            splashEl.style.opacity = '';
+                            splashEl.style.transition = '';
+                        }, 1200);
+                    }
+                }, 30);
+            }
+
+            // Clean up URL parameters after navigating
+            if (urlParams.has('view') || urlParams.has('nosplash')) {
+                const newurl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+                window.history.replaceState({path:newurl},'',newurl);
+            }
+        });
+
+        // Current analytics filter period
+        let analyticsFilter = { period: 'This Year', from: null, to: null };
+        let currentDateFilterTarget = null;
+
+        function openDateFilter(target) {
+            currentDateFilterTarget = target;
+            const today = new Date();
+            document.getElementById('filter-date-from').value = today.toISOString().split('T')[0].slice(0, 7) + '-01';
+            document.getElementById('filter-date-to').value = today.toISOString().split('T')[0];
+            openModalSheet('modal-date-filter');
+        }
+
+        function applyDateFilter(period) {
+            analyticsFilter.period = period;
+            analyticsFilter.from = null;
+            analyticsFilter.to = null;
+            // Update both filter labels
+            ['bookings','revenue'].forEach(id => {
+                const el = document.getElementById('filter-label-' + id);
+                if(el) el.firstChild.textContent = period + ' ';
+            });
+            closeAllModals();
+            updateAnalytics();
+            showToast('Filtered: ' + period);
+        }
+
+        function applyCustomDateFilter() {
+            const from = document.getElementById('filter-date-from').value;
+            const to = document.getElementById('filter-date-to').value;
+            if(!from || !to) { showToast('Select both dates', true); return; }
+            analyticsFilter.period = 'Custom';
+            analyticsFilter.from = new Date(from);
+            analyticsFilter.to = new Date(to + 'T23:59:59');
+            const label = from + ' → ' + to;
+            ['bookings','revenue'].forEach(id => {
+                const el = document.getElementById('filter-label-' + id);
+                if(el) el.firstChild.textContent = label + ' ';
+            });
+            closeAllModals();
+            updateAnalytics();
+            showToast('Custom range applied');
+        }
+
+        function filterBookingsByPeriod(bookings) {
+            const now = new Date();
+            return bookings.filter(b => {
+                if(b.status === 'Canceled' || b.status === 'Cancelled') return false;
+                if(analyticsFilter.from && analyticsFilter.to) {
+                    const bd = new Date(b.date);
+                    return bd >= analyticsFilter.from && bd <= analyticsFilter.to;
+                }
+                const bd = new Date(b.date);
+                if(isNaN(bd)) return true; // if can't parse, include it
+                if(analyticsFilter.period === 'This Week') {
+                    const weekAgo = new Date(now); weekAgo.setDate(now.getDate() - 7);
+                    return bd >= weekAgo;
+                } else if(analyticsFilter.period === 'This Month') {
+                    return bd.getMonth() === now.getMonth() && bd.getFullYear() === now.getFullYear();
+                } else { // This Year
+                    return bd.getFullYear() === now.getFullYear();
+                }
+            });
+        }
+
+        function updateAnalytics() {
+            const bookingsStr = db.getItem('agriride_bookings');
+            let allBookings = [];
+            if(bookingsStr) {
+                try { allBookings = JSON.parse(bookingsStr); } catch(e){}
+            }
+
+            const bookings = filterBookingsByPeriod(allBookings);
+
+            let totalBookings = 0;
+            let totalRevenue = 0;
+            let totalHours = 0;
+            let totalAcres = 0;
+            let machineCounts = {};
+            // Monthly revenue buckets (Jan=0 ... Dec=11)
+            const monthlyRevenue = new Array(12).fill(0);
+
+            bookings.forEach(b => {
+                const price = (parseInt(b.duration.charAt(0)) || 1) * 1200;
+                totalBookings++;
+                totalRevenue += price;
+                totalHours += (parseInt(b.duration.charAt(0)) || 1) * (b.duration.includes('Hour') ? 1 : 8);
+                totalAcres += parseFloat(b.landSize) || 1;
+                const machineName = b.machine || 'Unknown';
+                machineCounts[machineName] = (machineCounts[machineName] || 0) + 1;
+                const bd = new Date(b.date);
+                if(!isNaN(bd)) monthlyRevenue[bd.getMonth()] += price;
+            });
+
+            document.getElementById('metric-bookings').innerText = totalBookings;
+            document.getElementById('metric-revenue').innerText = '₹ ' + totalRevenue.toLocaleString();
+            document.getElementById('metric-hours').innerText = totalHours + ' h';
+            document.getElementById('metric-acres').innerText = totalAcres;
+
+            // Update Revenue chart top
+            const revTitle = document.querySelector('.revenue-chart-top div');
+            if(revTitle) revTitle.innerText = '₹ ' + totalRevenue.toLocaleString();
+
+            // Update bar chart with real monthly data
+            const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+            const maxRev = Math.max(...monthlyRevenue, 1);
+            if(analyticsFilter.period === 'This Year' || analyticsFilter.period === 'Custom') {
+                for(let i = 0; i < 12; i++) {
+                    const bar = document.getElementById('bar-' + i);
+                    const lbl = document.getElementById('bar-label-' + i);
+                    if(bar) bar.style.height = Math.max(5, Math.round((monthlyRevenue[i]/maxRev)*90)) + '%';
+                    if(lbl) lbl.textContent = months[i];
+                }
+            } else if(analyticsFilter.period === 'This Month') {
+                // Show daily breakdown for current month (last 6 weeks)
+                const now = new Date();
+                const daysInMonth = new Date(now.getFullYear(), now.getMonth()+1, 0).getDate();
+                for(let i = 0; i < 12; i++) {
+                    const bar = document.getElementById('bar-' + i);
+                    const lbl = document.getElementById('bar-label-' + i);
+                    const week = i + 1;
+                    const weekRevenue = bookings.filter(b => {
+                        const bd = new Date(b.date);
+                        return bd.getMonth() === now.getMonth() && Math.ceil(bd.getDate() / 7) === week;
+                    }).reduce((s, b) => s + (parseInt(b.duration.charAt(0)) || 1) * 1200, 0);
+                    if(bar) bar.style.height = Math.max(5, Math.round((weekRevenue/Math.max(totalRevenue,1))*90)) + '%';
+                    if(lbl) lbl.textContent = 'W' + week;
+                }
+            } else if(analyticsFilter.period === 'This Week') {
+                const now = new Date();
+                for(let i = 0; i < 7; i++) {
+                    const d = new Date(now); d.setDate(now.getDate() - 6 + i);
+                    const dayRev = bookings.filter(b => {
+                        const bd = new Date(b.date);
+                        return bd.toDateString() === d.toDateString();
+                    }).reduce((s, b) => s + (parseInt(b.duration.charAt(0)) || 1) * 1200, 0);
+                    const bar = document.getElementById('bar-' + i);
+                    const lbl = document.getElementById('bar-label-' + i);
+                    if(bar) bar.style.height = Math.max(5, Math.round((dayRev/Math.max(totalRevenue,1))*90)) + '%';
+                    if(lbl) lbl.textContent = ['Su','Mo','Tu','We','Th','Fr','Sa'][d.getDay()];
+                }
+                for(let i = 7; i < 12; i++) {
+                    const bar = document.getElementById('bar-' + i);
+                    const lbl = document.getElementById('bar-label-' + i);
+                    if(bar) bar.style.height = '5%';
+                    if(lbl) lbl.textContent = '';
+                }
+            }
+
+            // Update Top Machines Donut
+            const legendContainer = document.querySelector('.mock-donut-chart-container .donut-legend');
+            const totalValid = Object.values(machineCounts).reduce((a,b) => a+b, 0);
+            if(totalValid > 0 && legendContainer) {
+                legendContainer.innerHTML = '';
+                const colors = ['#16a34a','#facc15','#3b82f6','#a855f7','#6b7280','#eab308'];
+                let i = 0;
+                for(const [machine, count] of Object.entries(machineCounts)) {
+                    const pct = Math.round((count/totalValid)*100);
+                    const color = colors[i % colors.length];
+                    legendContainer.innerHTML += `<div class="legend-item"><span class="dot" style="background:${color};"></span> ${machine} <strong style="margin-left:auto;padding-left:6px;">${pct}%</strong></div>`;
+                    i++;
+                }
+                const center = document.querySelector('.donut-center strong');
+                if(center) center.innerText = totalValid;
+            } else if(legendContainer) {
+                legendContainer.innerHTML = '<div class="legend-item">No bookings yet</div>';
+                const center = document.querySelector('.donut-center strong');
+                if(center) center.innerText = '0';
+            }
+
+            // Build Real Insights from actual data
+            const insightsEl = document.getElementById('insights-container');
+            if(insightsEl) {
+                if(totalBookings === 0) {
+                    insightsEl.innerHTML = `<div style="text-align:center; padding:20px; color:var(--text-muted); font-size:12px;">
+                        <i class="fa-solid fa-chart-simple" style="font-size:20px; margin-bottom:8px; display:block;"></i>
+                        No insights yet. Make a booking to see data.
+                    </div>`;
+                } else {
+                    const topMachine = Object.entries(machineCounts).sort((a,b) => b[1]-a[1])[0];
+                    const avgRevenuePerBooking = totalRevenue / totalBookings;
+                    insightsEl.innerHTML = `
+                        <div class="insight-item">
+                            <div class="insight-icon" style="background-color:#f0fdf4; color:#16a34a;"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                            <p>You have <strong>${totalBookings}</strong> active booking${totalBookings !== 1 ? 's' : ''} — earning ₹ ${totalRevenue.toLocaleString()} total.</p>
+                            <i class="fa-solid fa-chevron-right text-muted" style="font-size:10px;"></i>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-icon" style="background-color:#eff6ff; color:#3b82f6;"><i class="fa-regular fa-clock"></i></div>
+                            <p>Total hours worked: <strong>${totalHours} hrs</strong> across <strong>${totalAcres.toFixed(1)} acres</strong>.</p>
+                            <i class="fa-solid fa-chevron-right text-muted" style="font-size:10px;"></i>
+                        </div>
+                        ${topMachine ? `<div class="insight-item">
+                            <div class="insight-icon" style="background-color:#fefce8; color:#ca8a04;"><i class="fa-solid fa-tractor"></i></div>
+                            <p>Most booked machine: <strong>${topMachine[0]}</strong> (${topMachine[1]} time${topMachine[1] !== 1 ? 's' : ''}).</p>
+                            <i class="fa-solid fa-chevron-right text-muted" style="font-size:10px;"></i>
+                        </div>` : ''}
+                        <div class="insight-item">
+                            <div class="insight-icon" style="background-color:#fdf4ff; color:#a855f7;"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                            <p>Average earning per booking: <strong>₹ ${Math.round(avgRevenuePerBooking).toLocaleString()}</strong>.</p>
+                            <i class="fa-solid fa-chevron-right text-muted" style="font-size:10px;"></i>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        // Profile Inline Save
+        function saveProfileField(field, value) {
+            profileData[field] = value.trim();
+            db.setItem(`agriride_${field}`, profileData[field]);
+            showToast('Changes saved successfully');
+        }
+
+        // View Visibility Controller
+        function showView(viewName) {
+            // Hide auth screens
+            document.querySelectorAll('.auth-wrapper').forEach(el => el.style.display = 'none');
+            
+            // Show main app structure
+            const header = document.querySelector('.top-header');
+            const tabs = document.querySelector('.top-tabs');
+            const nav = document.querySelector('.bottom-nav');
+            if(header) header.style.display = 'flex';
+            if(tabs) tabs.style.display = 'flex';
+            if(nav) nav.style.display = 'flex';
+
+            const views = ['home', 'bookings', 'alerts', 'analytics', 'profile'];
+            views.forEach(v => {
+                const el = document.getElementById(`${v}-view`);
+                if (el) el.style.display = (v === viewName) ? 'block' : 'none';
+            });
+
+            // Mark notifications as read if going to alerts view
+            if (viewName === 'alerts') {
+                const notifsStr = db.getItem('agriride_notifications');
+                let notifs = notifsStr ? JSON.parse(notifsStr) : [];
+                let hasUnread = notifs.some(n => n.unread);
+                if (hasUnread) {
+                    notifs.forEach(n => n.unread = false);
+                    db.setItem('agriride_notifications', JSON.stringify(notifs));
+                    renderNotifications();
+                }
+            }
+
+            // Update top tabs active state
+            document.querySelectorAll('.tab-item').forEach(el => el.classList.remove('active'));
+            const activeTab = document.getElementById(`tab-${viewName}`);
+            if (activeTab) activeTab.classList.add('active');
+
+            // Update bottom navigation bar active state
+            document.querySelectorAll('.bottom-nav .nav-item').forEach(el => el.classList.remove('active'));
+            const activeNav = document.getElementById(`nav-${viewName}`);
+            if (activeNav) activeNav.classList.add('active');
+        }
+
+        // Apply Language Translations dynamically
+        function applyTranslations() {
+            const dict = translations[currentLanguage] || translations.en;
+
+            document.querySelectorAll('.translate-key').forEach(el => {
+                const key = el.getAttribute('data-translate');
+                if (dict[key]) {
+                    el.innerText = dict[key];
+                }
+            });
+
+            // Set language text display in settings row
+            const displayLanguages = {
+                en: 'English',
+                ta: 'தமிழ் (Tamil)',
+                hi: 'हिन्दी (Hindi)'
+            };
+            document.getElementById('profile-val-lang').innerText = displayLanguages[currentLanguage] || 'English';
+        }
+
+        // Update profile form text values
+        function updateProfileUI() {
+            const nameValEl = document.getElementById('profile-val-name');
+            if(nameValEl) {
+                nameValEl.innerText = profileData.name || 'Enter Name';
+                nameValEl.style.color = profileData.name ? 'inherit' : 'var(--text-muted)';
+            }
+            
+            document.getElementById('profile-val-phone').innerText = profileData.phone || 'Add Phone';
+            document.getElementById('profile-val-phone').style.color = profileData.phone ? 'inherit' : 'var(--text-muted)';
+            
+            document.getElementById('profile-val-email').innerText = profileData.email || 'Add Email';
+            document.getElementById('profile-val-email').style.color = profileData.email ? 'inherit' : 'var(--text-muted)';
+            
+            document.getElementById('profile-val-address').innerText = profileData.address || 'Add Farm Address';
+            document.getElementById('profile-val-address').style.color = profileData.address ? 'inherit' : 'var(--text-muted)';
+            
+            // Profile image load
+            const savedImg = db.getItem('agriride_profile_img');
+            const profileImgEl = document.getElementById('profile-banner-img');
+            const profilePlaceholderEl = document.getElementById('profile-banner-placeholder');
+            if(savedImg) {
+                if (profileImgEl) {
+                    profileImgEl.src = savedImg;
+                    profileImgEl.style.display = 'block';
+                }
+                if (profilePlaceholderEl) {
+                    profilePlaceholderEl.style.display = 'none';
+                }
+                const headerImg = document.getElementById('header-profile-img');
+                const headerIcon = document.getElementById('header-profile-icon');
+                if (headerImg && headerIcon) {
+                    headerImg.src = savedImg;
+                    headerImg.style.display = 'block';
+                    headerIcon.style.display = 'none';
+                }
+            } else {
+                if (profileImgEl) {
+                    profileImgEl.src = '';
+                    profileImgEl.style.display = 'none';
+                }
+                if (profilePlaceholderEl) {
+                    profilePlaceholderEl.style.display = 'block';
+                }
+                const headerImg = document.getElementById('header-profile-img');
+                const headerIcon = document.getElementById('header-profile-icon');
+                if (headerImg && headerIcon) {
+                    headerImg.src = '';
+                    headerImg.style.display = 'none';
+                    headerIcon.style.display = 'block';
+                }
+            }
+        }
+        
+        function previewProfileImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imgUrl = e.target.result;
+                    const profileImgEl = document.getElementById('profile-banner-img');
+                    const profilePlaceholderEl = document.getElementById('profile-banner-placeholder');
+                    if (profileImgEl) {
+                        profileImgEl.src = imgUrl;
+                        profileImgEl.style.display = 'block';
+                    }
+                    if (profilePlaceholderEl) {
+                        profilePlaceholderEl.style.display = 'none';
+                    }
+                    const headerImg = document.getElementById('header-profile-img');
+                    const headerIcon = document.getElementById('header-profile-icon');
+                    if (headerImg && headerIcon) {
+                        headerImg.src = imgUrl;
+                        headerImg.style.display = 'block';
+                        headerIcon.style.display = 'none';
+                    }
+                    db.setItem('agriride_profile_img', imgUrl);
+                    showToast('Profile photo updated successfully');
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Search Filter for Machine Cards
+        function filterMachines() {
+            const filter = document.getElementById('searchInput').value.toLowerCase();
+            document.querySelectorAll('.machine-card').forEach(card => {
+                const label = card.querySelector('h3').innerText.toLowerCase();
+                const desc = card.querySelector('.desc').innerText.toLowerCase();
+                card.style.display = (label.includes(filter) || desc.includes(filter)) ? 'flex' : 'none';
+            });
+        }
+
+        // Bookings filtering (Active vs Completed)
+        function filterBookings(type, element) {
+            document.querySelectorAll('.booking-tab').forEach(tab => tab.classList.remove('active'));
+            if (element) {
+                element.classList.add('active');
+            }
+
+            const cards = document.querySelectorAll('.booking-card-item');
+            cards.forEach(card => {
+                if (type === 'all') {
+                    card.style.display = 'block';
+                } else if (type === 'active') {
+                    card.style.display = card.classList.contains('active-booking') ? 'block' : 'none';
+                } else if (type === 'completed') {
+                    card.style.display = card.classList.contains('completed-booking') ? 'block' : 'none';
+                }
+            });
+            
+            // Show empty state if no visible cards
+            const container = document.getElementById('bookings-list-container');
+            let visibleCount = 0;
+            const allCards = container.querySelectorAll('.booking-card-item');
+            allCards.forEach(c => { if (c.style.display !== 'none') visibleCount++; });
+            
+            let emptyMsg = container.querySelector('.empty-bookings-msg');
+            if (visibleCount === 0 && allCards.length > 0) {
+                if (!emptyMsg) {
+                    emptyMsg = document.createElement('div');
+                    emptyMsg.className = 'empty-bookings-msg';
+                    emptyMsg.style = 'text-align:center; padding:40px; color:var(--text-muted); font-size:12px;';
+                    emptyMsg.innerHTML = '<i class="fa-regular fa-calendar-xmark" style="font-size:24px; margin-bottom:10px; display:block;"></i>No bookings found for this filter';
+                    container.appendChild(emptyMsg);
+                }
+                emptyMsg.style.display = 'block';
+            } else if (emptyMsg) {
+                emptyMsg.style.display = 'none';
+            }
+        }
+
+        function renderBookings() {
+            const container = document.getElementById('bookings-list-container');
+            const bookingsStr = db.getItem('agriride_bookings');
+            let bookings = [];
+            
+            if (bookingsStr) {
+                try {
+                    bookings = JSON.parse(bookingsStr);
+                } catch(e) { console.error('Error parsing bookings', e); }
+            }
+            
+            if (bookings.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center; padding: 40px; color:var(--text-muted); font-size:12px;">
+                        <i class="fa-regular fa-calendar-xmark" style="font-size:24px; margin-bottom:10px; display:block;"></i>
+                        You have no bookings yet
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = '';
+            bookings.forEach(b => {
+                // If the user meant "remove this one" (the canceled card), it should be skipped.
+                if (b.status === 'Canceled' || b.status === 'Cancelled') return;
+
+                // Determine CSS class based on status
+                const isCompleted = b.status === 'Completed';
+                const cardClass = isCompleted ? 'completed-booking' : 'active-booking';
+                const statusClass = b.status === 'Completed' ? 'status-completed' : (b.status === 'Canceled' || b.status === 'Cancelled' ? 'status-canceled' : 'status-confirmed');
+                
+                // Estimate price dynamically or default
+                const estPrice = '₹ ' + (parseInt(b.duration.charAt(0)) * 1200 || 1200).toLocaleString();
+                
+                const card = document.createElement('div');
+                card.className = `booking-card-item ${cardClass}`;
+                
+                let actionsHtml = '';
+                if (b.status === 'Confirmed') {
+                    actionsHtml = `
+                        <div class="booking-card-actions" style="display:flex; justify-content:space-between; margin-top:12px;">
+                            <button class="booking-item-btn btn-sec-small" onclick="showBookingDetails('${b.id}')">Details</button>
+                            <button class="booking-item-btn btn-prim-small btn-cancel" onclick="cancelBookingPrompt('${b.id}')">Cancel</button>
+                        </div>
+                    `;
+                } else if (b.status === 'Completed') {
+                    actionsHtml = `
+                        <div class="booking-card-actions" style="display:flex; gap:8px; margin-top:12px;">
+                            <button class="booking-item-btn btn-sec-small" style="flex:1;" onclick="showBookingDetails('${b.id}')">Invoice</button>
+                            <button class="booking-item-btn btn-prim-small" style="flex:1;" onclick="rebookMachine('${b.machine}')">Rebook</button>
+                        </div>
+                    `;
+                } else {
+                    // Canceled or unknown status - show no buttons
+                    actionsHtml = `<div class="booking-card-actions" style="display:flex; gap:8px; margin-top:12px;"></div>`;
+                }
+                
+                card.innerHTML = `
+                    <div class="booking-card-top">
+                        <div class="booking-machine-details">
+                            <span class="booking-id-tag">ID: ${b.id}</span>
+                            <h3 style="font-size:14px; font-weight:700; margin-top:2px;">${b.machine} ${b.cropType || ''}</h3>
+                        </div>
+                        <span class="booking-status-badge ${statusClass}">${b.status}</span>
+                    </div>
+                    <div class="booking-card-mid" style="margin:10px 0; font-size:12px; color:var(--text-muted);">
+                        <div style="margin-bottom:4px;"><i class="fa-regular fa-calendar-days" style="width:16px;"></i> ${b.date}, ${b.time || ''}</div>
+                        <div><i class="fa-solid fa-indian-rupee-sign" style="width:16px;"></i> ${estPrice} <span>(Estimated)</span></div>
+                    </div>
+                    ${actionsHtml}
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+
+        // Bottom Sheet System Open & Close Controls
+        function openModalSheet(modalId) {
+            document.getElementById('modal-overlay').classList.add('active');
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeAllModals() {
+            document.getElementById('modal-overlay').classList.remove('active');
+            document.querySelectorAll('.bottom-sheet').forEach(sheet => sheet.classList.remove('active'));
+            // Reset modal states
+            document.getElementById('password-error-message').style.display = 'none';
+        }
+
+        // Opening & Saving edit values modal sheet
+        function openEditModal(fieldType) {
+            activeEditField = fieldType;
+            const titles = {
+                name: 'Edit Full Name',
+                phone: 'Edit Phone Number',
+                email: 'Edit Email Address',
+                address: 'Edit Farm Address'
+            };
+
+            const labels = {
+                name: 'ENTER YOUR FULL NAME',
+                phone: 'ENTER YOUR PHONE NUMBER',
+                email: 'ENTER YOUR EMAIL ADDRESS',
+                address: 'ENTER WORKPLACE / FARM ADDRESS'
+            };
+
+            document.getElementById('edit-modal-title').innerText = titles[fieldType] || 'Edit Details';
+            document.getElementById('edit-input-label').innerText = labels[fieldType] || 'Value';
+
+            const inputContainer = document.getElementById('edit-input-container');
+            const currentValue = profileData[fieldType];
+
+            if (fieldType === 'address') {
+                inputContainer.innerHTML = `<textarea id="edit-modal-input" class="form-input font-inherit" rows="3">${currentValue}</textarea>`;
+            } else {
+                inputContainer.innerHTML = `<input type="text" id="edit-modal-input" class="form-input" value="${currentValue}">`;
+            }
+
+            openModalSheet('modal-edit-info');
+        }
+
+        function saveEditModal() {
+            const inputVal = document.getElementById('edit-modal-input').value.trim();
+            if (!inputVal) {
+                showToast('Fields cannot be empty!', true);
+                return;
+            }
+
+            profileData[activeEditField] = inputVal;
+            db.setItem(`agriride_${activeEditField}`, inputVal);
+            updateProfileUI();
+            closeAllModals();
+            showToast('Changes saved successfully');
+        }
+
+        // Actions for language sheet
+        function openLanguageModal() {
+            openModalSheet('modal-language');
+        }
+
+        function setLanguage(langCode) {
+            currentLanguage = langCode;
+            db.setItem('agriride_lang', langCode);
+            updateLanguageCheckmarks();
+            applyTranslations();
+            closeAllModals();
+            showToast(langCode === 'en' ? 'Language switched to English' : langCode === 'ta' ? 'மொழி தமிழுக்கு மாற்றப்பட்டது' : 'भाषा हिंदी में बदल दी गई है');
+        }
+
+        function updateLanguageCheckmarks() {
+            document.getElementById('check-lang-en').style.display = currentLanguage === 'en' ? 'block' : 'none';
+            document.getElementById('check-lang-ta').style.display = currentLanguage === 'ta' ? 'block' : 'none';
+            document.getElementById('check-lang-hi').style.display = currentLanguage === 'hi' ? 'block' : 'none';
+        }
+
+        // Actions for units selection
+        function openUnitsModal() {
+            openModalSheet('modal-units');
+        }
+
+        function setUnits(unitSystem) {
+            currentUnits = unitSystem;
+            db.setItem('agriride_units', unitSystem);
+            document.getElementById('profile-val-units').innerText = unitSystem === 'Metric' ? 'Metric (km, ha)' : 'Imperial (mi, ac)';
+            updateUnitsCheckmarks();
+            closeAllModals();
+            showToast(`Measurement unit changed to ${unitSystem}`);
+        }
+
+        function updateUnitsCheckmarks() {
+            document.getElementById('check-unit-metric').style.display = currentUnits === 'Metric' ? 'block' : 'none';
+            document.getElementById('check-unit-imperial').style.display = currentUnits === 'Imperial' ? 'block' : 'none';
+        }
+
+        // Notification toggler
+        function openNotificationModal() {
+            openModalSheet('modal-notifications');
+        }
+
+        function toggleSetting(type) {
+            const checked = document.getElementById(`notif-toggle-${type}`).checked;
+            showToast(`${type.toUpperCase()} notifications ${checked ? 'enabled' : 'disabled'}`);
+        }
+
+        // Document viewer modal
+        function openTextModal(docType) {
+            const titleEl = document.getElementById('text-sheet-title');
+            const bodyEl = document.getElementById('text-sheet-body');
+
+            if (docType === 'privacy') {
+                titleEl.innerText = 'Privacy Policy';
+                bodyEl.innerHTML = `
+                    <p>Last updated: July 2026</p>
+                    <p>AgriRide is committed to protecting your privacy. This policy details how we collect, handle and safeguard your personal information, GPS telemetry data, and transactions.</p>
+                    <h3>1. Data Collection</h3>
+                    <p>We receive your registration names, contact numbers, email, regional coordinates and agricultural machinery preference listings.</p>
+                    <h3>2. Location Tracking</h3>
+                    <p>GPS tracking operates during active bookings to facilitate ride dispatch, route sharing, mapping, and driver safety checks.</p>
+                `;
+            } else {
+                titleEl.innerText = 'Terms & Conditions';
+                bodyEl.innerHTML = `
+                    <p>Last updated: July 2026</p>
+                    <p>Welcome to AgriRide! Please review our booking agreements, billing structures and operator liability guidelines.</p>
+                    <h3>1. Billing and Payments</h3>
+                    <p>Quotations are estimated based on fuel mileage, driver hours, and helper counts. Tolls and state duties if applicable remain liability of requester.</p>
+                    <h3>2. Equipment Safety</h3>
+                    <p>Our partners guarantee compliant commercial insurance of tractors, harvesters, and diggers, alongside certification verification.</p>
+                `;
+            }
+            openModalSheet('modal-text-view');
+        }
+
+        // Cancellation & Details Logic
+        let currentActionBookingId = null;
+
+        function cancelBookingPrompt(id) {
+            currentActionBookingId = id;
+            openModalSheet('modal-cancel-booking');
+        }
+
+        function confirmCancellation() {
+            if (!currentActionBookingId) return;
+
+            let canceledMachine = '';
+            const bookingsStr = db.getItem('agriride_bookings');
+            if (bookingsStr) {
+                let bookings = JSON.parse(bookingsStr);
+                const bookingIndex = bookings.findIndex(b => b.id === currentActionBookingId);
+                if (bookingIndex !== -1) {
+                    canceledMachine = bookings[bookingIndex].machine || 'Machine';
+                    bookings.splice(bookingIndex, 1);
+                    db.setItem('agriride_bookings', JSON.stringify(bookings));
+                }
+            }
+
+            // Push cancellation notification
+            const notifsStr = db.getItem('agriride_notifications');
+            let notifs = notifsStr ? JSON.parse(notifsStr) : [];
+            notifs.unshift({
+                title: '❌ Booking Cancelled',
+                message: `Your booking for ${canceledMachine} (ID: ${currentActionBookingId}) has been cancelled.`,
+                time: new Date().toLocaleString(),
+                unread: true
+            });
+            db.setItem('agriride_notifications', JSON.stringify(notifs));
+
+            closeAllModals();
+            renderBookings();
+            renderNotifications();
+            updateAnalytics();
+            showToast('Booking Cancelled', true);
+        }
+
+        function showBookingDetails(id) {
+            const bookingsStr = db.getItem('agriride_bookings');
+            if (bookingsStr) {
+                let bookings = JSON.parse(bookingsStr);
+                const b = bookings.find(x => x.id === id);
+                if (b) {
+                    document.getElementById('detail-id').textContent = b.id;
+                    document.getElementById('detail-machine').textContent = b.machine + (b.cropType ? ' ' + b.cropType : '');
+                    document.getElementById('detail-date').textContent = b.date + ', ' + b.time;
+                    document.getElementById('detail-address').textContent = b.address || b.location;
+                    document.getElementById('detail-duration').textContent = b.duration;
+                    document.getElementById('detail-crop').textContent = b.cropType || 'N/A';
+                    document.getElementById('detail-operator').textContent = b.operator || 'Not included';
+                    document.getElementById('detail-land').textContent = b.landSize + ' (' + b.soilType + ')';
+
+                    openModalSheet('modal-booking-details');
+                }
+            }
+        }
+
+        // Password change logic
+
+        // Utility alert toast notice helper
+        function showToast(message, isWarning = false) {
+            const toast = document.getElementById('toast-notice');
+            const msgEl = document.getElementById('toast-msg');
+            const icon = toast.querySelector('.toast-icon');
+
+            msgEl.innerText = message;
+            if (isWarning) {
+                icon.className = 'fa-solid fa-triangle-exclamation toast-icon';
+                icon.style.color = '#f59e0b';
+            } else {
+                icon.className = 'fa-solid fa-circle-check toast-icon';
+                icon.style.color = '#4ade80';
+            }
+
+            toast.classList.add('active');
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 2500);
+        }
+
+        // Alert detail dummy actions
+        function removeNotification(idx) {
+            const notifsStr = db.getItem('agriride_notifications');
+            if (notifsStr) {
+                let notifs = JSON.parse(notifsStr);
+                notifs.splice(idx, 1);
+                db.setItem('agriride_notifications', JSON.stringify(notifs));
+                renderNotifications();
+            }
+        }
+
+        function renderNotifications() {
+            const container = document.getElementById('notifications-list-container');
+            const notifsStr = db.getItem('agriride_notifications');
+            let notifs = notifsStr ? JSON.parse(notifsStr) : [];
+            let unreadCount = 0;
+
+            if(notifs.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center; padding: 40px; color:var(--text-muted); font-size:12px;">
+                        <i class="fa-regular fa-bell-slash" style="font-size:24px; margin-bottom:10px; display:block;"></i>
+                        No alerts at this moment
+                    </div>
+                `;
+            } else {
+                container.innerHTML = notifs.map((n, idx) => {
+                    const isUnread = n.unread;
+                    if(isUnread) unreadCount++;
+                    return `
+                    <div style="padding: 12px; border-bottom: 1px solid var(--border-color); background: ${isUnread ? '#f0fdf4' : 'transparent'}; position: relative;">
+                        <button onclick="removeNotification(${idx})" style="position: absolute; right: 12px; top: 12px; background: none; border: none; font-size: 14px; cursor: pointer; color: var(--text-muted);"><i class="fa-solid fa-xmark"></i></button>
+                        <div style="font-weight: 700; font-size: 13px; color: var(--text-main); padding-right: 20px;">${n.title}</div>
+                        <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">${n.message}</div>
+                        <div style="font-size: 9px; color: var(--text-muted); margin-top: 6px;">${n.time}</div>
+                    </div>`;
+                }).join('');
+            }
+
+            const dots = document.querySelectorAll('.badge-dot, .booking-notif-dot');
+            dots.forEach(dot => {
+                dot.style.display = unreadCount > 0 ? 'block' : 'none';
+            });
+        }
+
+        function clearAllNotifications() {
+            db.removeItem('agriride_notifications');
+            renderNotifications();
+            showToast('Alerts inbox cleared');
+        }
+
+        function showBookingDetails(bookingId) {
+            showToast(`Opening files/logs for booking: ${bookingId}`);
+        }
+
+        function showGraphDetails(type) {
+            const titleEl = document.getElementById('text-sheet-title');
+            const bodyEl = document.getElementById('text-sheet-body');
+            
+            titleEl.innerText = 'Analytics Details';
+            
+            if (type === 'line') {
+                bodyEl.innerHTML = `
+                    <p><strong>Bookings Over Time:</strong></p>
+                    <ul>
+                        <li>Jan: 120 Bookings</li>
+                        <li>Feb: 145 Bookings</li>
+                        <li>Mar: 160 Bookings</li>
+                        <li>Apr: 190 Bookings</li>
+                        <li>May: 110 Bookings</li>
+                        <li>Jun: 210 Bookings</li>
+                    </ul>
+                    <p>Highest growth observed in June compared to previous months. Favorable weather conditions contributed to the increase.</p>
+                `;
+            } else if (type === 'donut') {
+                bodyEl.innerHTML = `
+                    <p><strong>Top Machines:</strong></p>
+                    <ul>
+                        <li>Tractor: 45% (124)</li>
+                        <li>JCB: 25% (69)</li>
+                        <li>Borewell: 15% (41)</li>
+                        <li>Harvester: 15% (41)</li>
+                    </ul>
+                    <p>Tractors remain the most requested machinery, taking up nearly half of total demand.</p>
+                `;
+            } else if (type === 'bar') {
+                bodyEl.innerHTML = `
+                    <p><strong>Revenue Over Time:</strong></p>
+                    <ul>
+                        <li>Jan: ₹ 12,500</li>
+                        <li>Feb: ₹ 14,200</li>
+                        <li>Mar: ₹ 15,800</li>
+                        <li>Apr: ₹ 18,300</li>
+                        <li>May: ₹ 16,900</li>
+                        <li>Jun: ₹ 22,100</li>
+                    </ul>
+                    <p>Total Revenue stands at ₹ 99,800 for the first half of the year, with a strong finish in June.</p>
+                `;
+            } else {
+                bodyEl.innerHTML = "<p>Detailed breakdown for this metric is not available yet.</p>";
+            }
+            openModalSheet('modal-text-view');
+        }
+
+        function rebookMachine(machine) {
+            showToast(`Initiating swift rebooking for: ${machine}`);
+            showView('home');
+        }
+
+        // ── Booking Overlay Logic ──────────────────────────────────────────
+        const machineImages = {
+            'Tractor': 'tractor.png',
+            'JCB': 'jcb.png',
+            'Harvester': 'harvester.png',
+            'Borewell Machine': 'borewell.png'
+        };
+
+        function openBookingModal(machineName) {
+            // Pre-fill machine type
+            const sel = document.getElementById('booking-machine-type');
+            sel.value = machineName;
+            updateBookingMachineImage(machineName);
+
+            // Pre-fill phone from profile if available
+            const savedPhone = db.getItem('agriride_phone') || '';
+            document.getElementById('booking-phone').value = savedPhone ? ('+91 ' + savedPhone) : '';
+
+            // Pre-fill address from profile if available
+            const savedAddress = db.getItem('agriride_address') || '';
+            document.getElementById('booking-address').value = savedAddress;
+
+            // Set today's date as default
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            document.getElementById('booking-date').value = `${yyyy}-${mm}-${dd}`;
+
+            // Set default time to 09:00
+            document.getElementById('booking-time').value = '09:00';
+
+            // Reset duration to 1 Day
+            document.querySelectorAll('.duration-pill').forEach(p => p.classList.remove('active'));
+            document.querySelector('.duration-pill[data-val="1 Day"]').classList.add('active');
+
+            // Show overlay
+            const overlay = document.getElementById('booking-overlay');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookingModal() {
+            const overlay = document.getElementById('booking-overlay');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function onBookingMachineChange() {
+            const sel = document.getElementById('booking-machine-type');
+            updateBookingMachineImage(sel.value);
+        }
+
+        function updateBookingMachineImage(name) {
+            const img = document.getElementById('booking-machine-img');
+            img.src = machineImages[name] || 'tractor.png';
+            img.alt = name;
+        }
+
+        function selectDuration(btn) {
+            document.querySelectorAll('.duration-pill').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function submitBooking() {
+            const machine = document.getElementById('booking-machine-type').value;
+            const date = document.getElementById('booking-date').value;
+            const time = document.getElementById('booking-time').value;
+            const phone = document.getElementById('booking-phone').value.trim();
+            const address = document.getElementById('booking-address').value.trim();
+            const activePill = document.querySelector('.duration-pill.active');
+            const duration = activePill ? activePill.getAttribute('data-val') : '1 Day';
+            const operator = document.getElementById('booking-operator-toggle').checked;
+
+            if (!phone) {
+                showToast('Please enter your phone number.', true);
+                return;
+            }
+            if (!address) {
+                showToast('Please enter your farm address.', true);
+                return;
+            }
+
+            // Add notification
+            const notifsStr = db.getItem('agriride_notifications');
+            let notifs = notifsStr ? JSON.parse(notifsStr) : [];
+            notifs.unshift({
+                title: `Booking Confirmed: ${machine}`,
+                message: `Your booking for ${machine} is confirmed for ${date} at ${time}.`,
+                time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
+                unread: true
+            });
+            db.setItem('agriride_notifications', JSON.stringify(notifs));
+            renderNotifications();
+
+            closeBookingModal();
+            showToast(`✅ Booking confirmed for ${machine} on ${date} at ${time}`);
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('agriride_is_logged_in');
+            localStorage.removeItem('agriride_current_user');
+            
+            // Clear in-memory profileData
+            profileData = {
+                name: '',
+                phone: '',
+                email: '',
+                address: ''
+            };
+            
+            // Reset profile fields inputs and UI elements
+            updateProfileUI();
+            
+            // Clear bookings list and notifications from UI since no user is logged in
+            renderBookings();
+            renderNotifications();
+            updateAnalytics();
+            
+            showToast('Logged out successfully');
+            setTimeout(() => showAuthPage('login', false), 600);
+        }
+
+        function showAuthPage(page, showBackBtn = true) {
+            document.getElementById('welcome-view').style.display = 'none';
+            document.getElementById('login-view').style.display = 'none';
+            document.getElementById('signup-view').style.display = 'none';
+            if (document.getElementById('forgot-view')) {
+                document.getElementById('forgot-view').style.display = 'none';
+            }
+            
+            // Hide main app structure to avoid scroll overlaps
+            const header = document.querySelector('.top-header');
+            const tabs = document.querySelector('.top-tabs');
+            const nav = document.querySelector('.bottom-nav');
+            if(header) header.style.display = 'none';
+            if(tabs) tabs.style.display = 'none';
+            if(nav) nav.style.display = 'none';
+            
+            // Hide all standard views
+            const views = ['home', 'bookings', 'alerts', 'analytics', 'profile'];
+            views.forEach(v => {
+                const el = document.getElementById(`${v}-view`);
+                if (el) el.style.display = 'none';
+            });
+
+            if (page) {
+                const el = document.getElementById(page + '-view');
+                if(el) {
+                    el.style.display = 'block';
+                    const inputs = el.querySelectorAll('input');
+                    inputs.forEach(i => i.value = '');
+                    
+                    if (page === 'login') {
+                        const backBtn = document.getElementById('login-back-btn');
+                        if (backBtn) {
+                            backBtn.style.display = showBackBtn ? 'flex' : 'none';
+                        }
+                    }
+                }
+            }
+        }
+
+        function processAuth(type) {
+            if (type === 'signup') {
+                const name = document.getElementById('signup-name').value.trim();
+                const email = document.getElementById('signup-email').value.trim();
+                const phone = document.getElementById('signup-phone').value.trim();
+                if(!name || !email) {
+                    showToast('Please fill all fields', true);
+                    return;
+                }
+                
+                // Establish current user
+                localStorage.setItem('agriride_current_user', email);
+                
+                db.setItem('agriride_name', name);
+                db.setItem('agriride_email', email);
+                db.setItem('agriride_phone', phone);
+                db.setItem('agriride_is_logged_in', 'true');
+                
+                profileData.name = name;
+                profileData.email = email;
+                profileData.phone = phone;
+                profileData.address = '';
+            } else if (type === 'login') {
+                const loginVal = document.getElementById('login-email').value.trim();
+                const pwd = document.getElementById('login-password').value;
+                if(!loginVal || !pwd) {
+                    showToast('Please enter credentials', true);
+                    return;
+                }
+                
+                // Establish current user
+                localStorage.setItem('agriride_current_user', loginVal);
+                
+                // Read from namespaced storage
+                profileData.email = db.getItem('agriride_email') || (loginVal.includes('@') ? loginVal : '');
+                profileData.name = db.getItem('agriride_name') || (!loginVal.includes('@') ? loginVal : '');
+                profileData.phone = db.getItem('agriride_phone') || '';
+                profileData.address = db.getItem('agriride_address') || '';
+                
+                // Store defaults if not already stored
+                if (!db.getItem('agriride_email') && loginVal.includes('@')) {
+                    db.setItem('agriride_email', loginVal);
+                }
+                if (!db.getItem('agriride_name') && !loginVal.includes('@')) {
+                    db.setItem('agriride_name', loginVal);
+                }
+                
+                db.setItem('agriride_is_logged_in', 'true');
+            }
+            
+            // Reload user preferences and settings for the newly logged-in user
+            currentLanguage = db.getItem('agriride_lang') || 'en';
+            currentUnits = db.getItem('agriride_units') || 'Metric';
+            applyTranslations();
+            updateLanguageCheckmarks();
+            updateUnitsCheckmarks();
+            
+            updateProfileUI();
+            renderBookings();
+            renderNotifications();
+            updateAnalytics();
+            
+            showAuthPage(null);
+            showView('home');
+            showToast(type === 'login' ? 'Login successful!' : 'Account created successfully!');
+        }
+
+        // Forgot Password and Google Sign-In Handlers
+        function handleForgotPassword() {
+            showAuthPage('forgot');
+        }
+
+        function processForgotPassword() {
+            const emailInput = document.getElementById('forgot-email');
+            const email = emailInput ? emailInput.value.trim() : '';
+            if (!email) {
+                showToast('Please enter your email address', true);
+                return;
+            }
+            if (!email.includes('@')) {
+                showToast('Please enter a valid email address', true);
+                return;
+            }
+
+            const btn = document.getElementById('btn-forgot-submit');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = `<div style="width: 20px; height: 20px; border: 2px solid white; border-top: 2px solid transparent; border-radius: 50%; animation: spin-forgot 0.8s linear infinite; display: inline-block; vertical-align: middle;"></div> Sending...`;
+            btn.disabled = true;
+
+            let styleTag = document.getElementById('forgot-spin-style');
+            if (!styleTag) {
+                styleTag = document.createElement('style');
+                styleTag.id = 'forgot-spin-style';
+                styleTag.innerHTML = `
+                    @keyframes spin-forgot {
+                        0% { transform: rotate(0deg); }
+                        100% { transform: rotate(360deg); }
+                    }
+                `;
+                document.head.appendChild(styleTag);
+            }
+
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                showToast('Password reset link sent to your email!');
+                showAuthPage('login');
+            }, 1800);
+        }
+
+        function loginWithGoogle() {
+            const overlay = document.getElementById('google-auth-overlay');
+            if (overlay) {
+                overlay.style.display = 'flex';
+                // Reset views
+                document.getElementById('google-account-list').style.display = 'block';
+                document.getElementById('google-custom-input-view').style.display = 'none';
+            }
+        }
+
+        function closeGoogleAuth() {
+            const overlay = document.getElementById('google-auth-overlay');
+            if (overlay) {
+                overlay.style.display = 'none';
+            }
+        }
+
+        function useAnotherGoogleAccount() {
+            document.getElementById('google-account-list').style.display = 'none';
+            document.getElementById('google-custom-input-view').style.display = 'block';
+        }
+
+        function backToGoogleAccounts() {
+            document.getElementById('google-account-list').style.display = 'block';
+            document.getElementById('google-custom-input-view').style.display = 'none';
+        }
+
+        function submitCustomGoogleAccount() {
+            const emailInput = document.getElementById('google-custom-email');
+            const email = emailInput ? emailInput.value.trim() : '';
+            let nameInput = document.getElementById('google-custom-name');
+            let name = nameInput ? nameInput.value.trim() : '';
+            
+            if (!email) {
+                showToast('Please enter an email address', true);
+                return;
+            }
+            if (!email.includes('@')) {
+                showToast('Please enter a valid email address', true);
+                return;
+            }
+            if (!name) {
+                name = email.split('@')[0];
+            }
+            const avatarUrl = `https://api.dicebear.com/7.x/initials/svg?seed=${name}`;
+            selectGoogleAccount(name, email, avatarUrl);
+        }
+
+        function selectGoogleAccount(name, email, avatarUrl) {
+            const container = document.querySelector('#google-auth-overlay > div');
+            if (container) {
+                const originalHTML = container.innerHTML;
+                container.innerHTML = `
+                    <div style="padding: 60px 24px; text-align: center; font-family: 'Roboto', 'Inter', sans-serif;">
+                        <div style="display: inline-block; width: 40px; height: 40px; border: 4px solid #f3f4f6; border-top: 4px solid #1a73e8; border-radius: 50%; animation: google-spin 1s linear infinite; margin-bottom: 20px;"></div>
+                        <h4 style="font-size: 16px; font-weight: 500; color: #202124; margin: 0 0 8px 0;">Signing in...</h4>
+                        <p style="font-size: 13px; color: #5f6368; margin: 0;">with ${email}</p>
+                    </div>
+                    <style>
+                        @keyframes google-spin {
+                            0% { transform: rotate(0deg); }
+                            100% { transform: rotate(360deg); }
+                        }
+                    </style>
+                `;
+
+                setTimeout(() => {
+                    container.innerHTML = originalHTML;
+                    
+                    localStorage.setItem('agriride_current_user', email);
+                    db.setItem('agriride_is_logged_in', 'true');
+                    db.setItem('agriride_name', name);
+                    db.setItem('agriride_email', email);
+                    db.setItem('agriride_profile_img', avatarUrl);
+                    db.setItem('agriride_phone', '+91 98765 43210');
+                    
+                    profileData.name = name;
+                    profileData.email = email;
+                    profileData.phone = '+91 98765 43210';
+                    profileData.address = db.getItem('agriride_address') || '';
+
+                    currentLanguage = db.getItem('agriride_lang') || 'en';
+                    currentUnits = db.getItem('agriride_units') || 'Metric';
+                    applyTranslations();
+                    updateLanguageCheckmarks();
+                    updateUnitsCheckmarks();
+                    
+                    updateProfileUI();
+                    renderBookings();
+                    renderNotifications();
+                    updateAnalytics();
+                    
+                    closeGoogleAuth();
+                    showAuthPage(null);
+                    showView('home');
+                    showToast(`Logged in successfully with Google as ${name}`);
+                }, 1500);
+            }
+        }
+
+        function toggleLoginPassword() {
+            const pwdInput = document.getElementById('login-password');
+            const icon = document.getElementById('login-toggle-password');
+            if (pwdInput && icon) {
+                if (pwdInput.type === 'password') {
+                    pwdInput.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    pwdInput.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            }
+        }
+
+        function handleForgotPassword() {
+            const email = prompt("Enter your username or email address to reset password:");
+            if (email) {
+                showToast("✅ Password reset link sent to " + email);
+            }
+        }
+
+        function loginWithGoogle() {
+            const googleEmail = 'google.user@gmail.com';
+            
+            // Establish current user
+            localStorage.setItem('agriride_current_user', googleEmail);
+            
+            // Read from namespaced storage or write defaults
+            profileData.email = db.getItem('agriride_email') || googleEmail;
+            profileData.name = db.getItem('agriride_name') || 'Google User';
+            profileData.phone = db.getItem('agriride_phone') || '9876543210';
+            profileData.address = db.getItem('agriride_address') || '';
+            
+            if (!db.getItem('agriride_email')) {
+                db.setItem('agriride_email', googleEmail);
+            }
+            if (!db.getItem('agriride_name')) {
+                db.setItem('agriride_name', 'Google User');
+            }
+            if (!db.getItem('agriride_phone')) {
+                db.setItem('agriride_phone', '9876543210');
+            }
+            
+            db.setItem('agriride_is_logged_in', 'true');
+            
+            // Reload user preferences and settings for the newly logged-in user
+            currentLanguage = db.getItem('agriride_lang') || 'en';
+            currentUnits = db.getItem('agriride_units') || 'Metric';
+            applyTranslations();
+            updateLanguageCheckmarks();
+            updateUnitsCheckmarks();
+            
+            updateProfileUI();
+            renderBookings();
+            renderNotifications();
+            updateAnalytics();
+            
+            showAuthPage(null);
+            showView('home');
+            showToast('Google Login successful!');
+        }
+
+        function fetchLocationAndWeather() {
+            const locVal = document.getElementById('weather-location-val');
+            locVal.innerHTML = '<i class="fa-solid fa-location-dot"></i> Locating...';
+            
+            if ("geolocation" in navigator) {
+                navigator.geolocation.getCurrentPosition(async function(position) {
+                    try {
+                        const lat = position.coords.latitude;
+                        const lon = position.coords.longitude;
+                        
+                        // Fetch weather from Open-Meteo
+                        const weatherRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
+                        const weatherData = await weatherRes.json();
+                        
+                        // Fetch location name from Nominatim (OpenStreetMap)
+                        const geoRes = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`);
+                        const geoData = await geoRes.json();
+                        
+                        const temp = Math.round(weatherData.current_weather.temperature);
+                        const isDay = weatherData.current_weather.is_day;
+                        
+                        // Weather codes mapping
+                        const code = weatherData.current_weather.weathercode;
+                        let icon = "🌤️";
+                        let desc = "Clear";
+                        
+                        if (code === 0) { icon = isDay ? "☀️" : "🌙"; desc = "Clear"; }
+                        else if (code >= 1 && code <= 3) { icon = isDay ? "⛅" : "☁️"; desc = "Partly Cloudy"; }
+                        else if (code >= 45 && code <= 48) { icon = "🌫️"; desc = "Fog"; }
+                        else if (code >= 51 && code <= 67) { icon = "🌧️"; desc = "Rain"; }
+                        else if (code >= 71 && code <= 77) { icon = "❄️"; desc = "Snow"; }
+                        else if (code >= 80 && code <= 82) { icon = "🌦️"; desc = "Showers"; }
+                        else if (code >= 95 && code <= 99) { icon = "⛈️"; desc = "Storm"; }
+
+                        document.getElementById('weather-temp-val').innerText = temp + '°C';
+                        document.getElementById('weather-desc').innerText = desc;
+                        document.getElementById('weather-icon').innerText = icon;
+                        
+                        let city = geoData.address.city || geoData.address.town || geoData.address.village || geoData.address.county || "GPS Location";
+                        let state = geoData.address.state || "";
+                        let stateAbbr = state.split(' ').map(w => w[0]).join(''); // E.g., Tamil Nadu -> TN
+                        
+                        // Handle simple text
+                        if (state && city) {
+                             locVal.innerHTML = `<i class="fa-solid fa-location-dot"></i> ${city}, ${stateAbbr}`;
+                        } else {
+                             locVal.innerHTML = `<i class="fa-solid fa-location-dot"></i> ${city}`;
+                        }
+                        
+                        showToast('Weather updated for your exact location');
+                    } catch (err) {
+                        console.error("Geocoding/Weather Error:", err);
+                        locVal.innerHTML = '<i class="fa-solid fa-location-dot"></i> Update Failed';
+                        setTimeout(() => locVal.innerHTML = '<i class="fa-solid fa-location-dot"></i> Erode, TN', 3000);
+                    }
+                }, function(error) {
+                    locVal.innerHTML = '<i class="fa-solid fa-location-dot"></i> Location Disabled';
+                    showToast('Please allow location access to fetch weather', true);
+                    
+                    // Reset text after 3 seconds
+                    setTimeout(() => {
+                        locVal.innerHTML = '<i class="fa-solid fa-location-dot"></i> Erode, TN';
+                    }, 3000);
+                });
+            } else {
+                locVal.innerHTML = '<i class="fa-solid fa-location-dot"></i> Not Supported';
+            }
+        }
+    </script>
+</body>
+
+</html>

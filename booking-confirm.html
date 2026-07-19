@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AgriRide - Review Booking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #115e59; /* Matching the darker green from Image 2 */
+            --primary-light: #1D7C33;
+            --primary-bg: #f0fdf4;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --text-gray-dark: #374151;
+            --bg-main: #ffffff;
+            --bg-gray: #fcfcfc;
+            --border-color: #f1f2f4;
+            --border-dark: #e5e7eb;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+        }
+        
+        .app-container {
+            max-width: 428px;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #fdfdfd;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            background: var(--bg-main);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .back-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--border-dark);
+            background: var(--bg-main);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 16px;
+        }
+        
+        .header-titles {
+            text-align: center;
+            flex: 1;
+        }
+        .header-titles h1 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+        .header-titles p {
+            font-size: 10px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        
+        .help-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--border-dark);
+            background: var(--bg-main);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 16px;
+        }
+        
+        .page-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px 16px 110px;
+            scrollbar-width: none;
+        }
+        .page-body::-webkit-scrollbar {
+            display: none;
+        }
+        
+        /* ── MACHINE CARD ── */
+        .machine-card {
+            background: var(--bg-main);
+            border: 1px solid var(--border-dark);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+        }
+        
+        .machine-card-content {
+            display: flex;
+            gap: 14px;
+        }
+        
+        .machine-img-box {
+            width: 100px;
+            height: 70px;
+            border-radius: 10px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #f3f4f6;
+        }
+        
+        .machine-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .machine-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .machine-top-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2px;
+        }
+        
+        .machine-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        
+        .price-box {
+            background: #ecfdf5;
+            color: var(--primary);
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 14px;
+            display: flex;
+            align-items: baseline;
+        }
+        .price-box small {
+            font-size: 10px;
+            font-weight: 600;
+            margin-left: 2px;
+            color: #6b7280;
+        }
+        
+        .machine-cat {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+        
+        .specs-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-gray-dark);
+        }
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .spec-separator {
+            width: 1px;
+            height: 12px;
+            background: #d1d5db;
+        }
+        
+        /* ── DETAILS LIST ── */
+        .details-section {
+            background: var(--bg-gray);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.02);
+            background-color: white;
+        }
+        
+        .details-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .details-header i {
+            color: var(--primary-light);
+            font-size: 16px;
+        }
+        .details-header h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .setup-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .setup-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .setup-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+        .setup-label i {
+            width: 16px;
+            text-align: center;
+            color: var(--primary-light);
+            font-size: 14px;
+        }
+        
+        .setup-value {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+            text-align: right;
+            max-width: 50%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        /* ── BOTTOM CTA ── */
+        .cta-bar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 428px;
+            padding: 14px 16px 20px;
+            background: var(--bg-main);
+            border-top: 1px solid var(--border-dark);
+            z-index: 50;
+            display: flex;
+            gap: 12px;
+            box-shadow: 0 -4px 14px rgba(0,0,0,0.05);
+        }
+        
+        .btn-edit {
+            flex: 1;
+            background: var(--bg-main);
+            color: var(--primary-light);
+            border: 1.5px solid var(--primary-light);
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        .btn-edit:active { transform: scale(0.97); }
+        
+        .btn-confirm {
+            flex: 2;
+            background: var(--primary-light);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 14px rgba(29, 124, 51, 0.25);
+            transition: all 0.2s;
+        }
+        .btn-confirm:active { transform: scale(0.97); }
+        
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-120px);
+            background: #1f2937;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 24px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+            z-index: 9999;
+            opacity: 0;
+            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        
+        <header class="page-header">
+            <a href="#" class="back-btn" id="back-link"><i class="fa-solid fa-chevron-left"></i></a>
+            <div class="header-titles">
+                <h1>Review Booking</h1>
+                <p>Please review your booking details before confirming</p>
+            </div>
+            <a href="#" class="help-btn"><i class="fa-regular fa-circle-question"></i></a>
+        </header>
+
+        <div class="page-body">
+            
+            <div class="machine-card">
+                <div class="machine-card-content">
+                    <div class="machine-img-box">
+                        <img id="conf-img" src="harvester.png" alt="Machine Image">
+                    </div>
+                    <div class="machine-info">
+                        <div class="machine-top-line">
+                            <h2 class="machine-name" id="conf-name">Seed Drill</h2>
+                            <div class="price-box"><span id="conf-price">₹1,200</span> <small>/hr</small></div>
+                        </div>
+                        <p class="machine-cat" id="conf-cat">Tractor</p>
+                        <div class="specs-row">
+                            <span class="spec-item"><i class="fa-solid fa-tractor" style="color:var(--primary-light);"></i> <span id="conf-f0">Implements</span></span>
+                            <div class="spec-separator"></div>
+                            <span class="spec-item"><i class="fa-solid fa-border-all" style="color:#10b981;"></i> <span id="conf-f1">9 Rows</span></span>
+                            <div class="spec-separator"></div>
+                            <span class="spec-item"><i class="fa-solid fa-gas-pump" style="color:#ef4444;"></i> <span id="conf-f2">Diesel</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="details-section">
+                <div class="details-header">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    <h3>Booking Details</h3>
+                </div>
+                <div class="setup-list">
+                    <div class="setup-row">
+                        <div class="setup-label"><i class="fa-regular fa-calendar" style="color:var(--primary-light);"></i> Booking Date</div>
+                        <div class="setup-value" id="val-date">18 Jul 2026</div>
+                    </div>
+                    <div class="setup-row">
+                        <div class="setup-label"><i class="fa-regular fa-clock" style="color:var(--primary-light);"></i> Start Time</div>
+                        <div class="setup-value" id="val-time">07:00 AM</div>
+                    </div>
+                    <div class="setup-row">
+                        <div class="setup-label"><i class="fa-solid fa-hourglass-half" style="color:var(--primary-light);"></i> Duration</div>
+                        <div class="setup-value" id="val-duration">1 Day</div>
+                    </div>
+                    <div class="setup-row">
+                        <div class="setup-label"><i class="fa-solid fa-location-dot" style="color:var(--primary-light);"></i> Location</div>
+                        <div class="setup-value" id="val-location">WDFWF</div>
+                    </div>
+                    <div class="setup-row">
+                        <div class="setup-label"><i class="fa-solid fa-route" style="color:var(--primary-light);"></i> Distance</div>
+                        <div class="setup-value" id="val-distance">3.0 km away</div>
+                    </div>
+                    <div class="setup-row">
+                        <div class="setup-label"><i class="fa-solid fa-phone" style="color:var(--primary-light);"></i> Phone Number</div>
+                        <div class="setup-value" id="val-phone">+91 98765 43210</div>
+                    </div>
+                    <div class="setup-row">
+                        <div class="setup-label"><i class="fa-solid fa-map-location-dot" style="color:var(--primary-light);"></i> Farm Address</div>
+                        <div class="setup-value" id="val-address">SDVSFV</div>
+                    </div>
+                    <div class="setup-row">
+                        <div class="setup-label"><i class="fa-solid fa-seedling" style="color:var(--primary-light);"></i> Crop / Work Type</div>
+                        <div class="setup-value" id="val-crop">Tillage Work</div>
+                    </div>
+                    <div class="setup-row">
+                        <div class="setup-label"><i class="fa-solid fa-ruler-combined" style="color:var(--primary-light);"></i> Land Size</div>
+                        <div class="setup-value" id="val-land">1 Acre</div>
+                    </div>
+                    <div class="setup-row">
+                        <div class="setup-label"><i class="fa-solid fa-mountain" style="color:var(--primary-light);"></i> Soil Type</div>
+                        <div class="setup-value" id="val-soil">Sandy</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="cta-bar">
+            <button class="btn-edit" onclick="goBack()">Edit</button>
+            <button class="btn-confirm" onclick="submitBooking()">
+                Confirm Book
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-circle-check" style="color:#4ade80"></i>
+        <span id="toast-msg">Booking confirmed!</span>
+    </div>
+
+    <script>
+        let backParamsStr = '';
+        let currentBookingData = {};
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+
+            // Machine-specific data from URL (passed dynamically from booking.html)
+            const machine     = params.get('machine') || 'Tractor';
+            const machineImg  = params.get('machineImg') || 'tractor.png';
+            const machinePrice = params.get('machinePrice') || '₹800';
+            const machineCat  = params.get('machineCat') || 'Tractor';
+            const machineSpecF0 = params.get('machineSpecF0') || 'Tractor';
+            const machineSpecF1 = params.get('machineSpecF1') || '55 HP';
+            const machineType = params.get('machineType') || 'Diesel';
+            const machineDist = params.get('machineDist') || '2.0 km away';
+
+            // Booking details
+            const date     = params.get('date') || '';
+            const time     = params.get('time') || '';
+            const duration = params.get('duration') || '1 Day';
+            const address  = params.get('address') || '';
+            const location = params.get('location') || '';
+            const phone    = params.get('phone') || '';
+            const cropType = params.get('cropType') || '';
+            const landSize = params.get('landSize') || '';
+            const soilType = params.get('soilType') || '';
+            const operator = params.get('operator') === '0' ? 'Not included' : 'Included';
+            const notes    = params.get('notes') || 'No notes added';
+
+            currentBookingData = { machine, date, time, duration, address, location, phone, cropType, landSize, soilType, operator, notes, machinePrice };
+
+            // Populate machine card with dynamic data
+            document.getElementById('conf-img').src = machineImg;
+            document.getElementById('conf-name').textContent = machine;
+            document.getElementById('conf-cat').textContent = machineCat;
+            document.getElementById('conf-price').textContent = machinePrice;
+            document.getElementById('conf-f0').textContent = machineSpecF0;
+            document.getElementById('conf-f1').textContent = machineSpecF1;
+            document.getElementById('conf-f2').textContent = machineType;
+
+            function formatDate(dStr) {
+                if (!dStr || !dStr.includes('-')) return dStr || 'Not set';
+                const d = new Date(dStr);
+                if (isNaN(d)) return dStr;
+                const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+                return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+            }
+
+            function formatTime(tStr) {
+                if (!tStr || !tStr.includes(':')) return tStr || 'Not set';
+                let [h, m] = tStr.split(':');
+                h = parseInt(h);
+                const ampm = h >= 12 ? 'PM' : 'AM';
+                h = h % 12 || 12;
+                return `${h < 10 ? '0'+h : h}:${m} ${ampm}`;
+            }
+
+            document.getElementById('val-date').textContent = formatDate(date);
+            document.getElementById('val-time').textContent = formatTime(time);
+            document.getElementById('val-duration').textContent = duration;
+            document.getElementById('val-location').textContent = location || address || 'Not set';
+            document.getElementById('val-distance').textContent = machineDist;
+            document.getElementById('val-phone').textContent = phone || 'Not set';
+            document.getElementById('val-address').textContent = address || 'Not set';
+            document.getElementById('val-crop').textContent = cropType || 'Not set';
+            document.getElementById('val-land').textContent = landSize || 'Not set';
+            document.getElementById('val-soil').textContent = soilType || 'Not set';
+
+            const backParams = new URLSearchParams({
+                machine, date, time, phone, address,
+                duration, operator, cropType, landSize, soilType, notes, location
+            });
+            backParamsStr = 'booking.html?' + backParams.toString();
+            document.getElementById('back-link').href = backParamsStr;
+        });
+
+        function goBack() {
+            window.location.href = backParamsStr;
+        }
+
+        // User-specific localStorage Namespace Helper
+        function getUserKey(baseKey) {
+            const globalKeys = ['agriride_current_user', 'agriride_is_logged_in'];
+            if (globalKeys.includes(baseKey)) {
+                return baseKey;
+            }
+            const currentUser = localStorage.getItem('agriride_current_user');
+            if (currentUser) {
+                return `${baseKey}_${currentUser}`;
+            }
+            return baseKey;
+        }
+
+        const db = {
+            getItem: (key) => localStorage.getItem(getUserKey(key)),
+            setItem: (key, val) => localStorage.setItem(getUserKey(key), val),
+            removeItem: (key) => localStorage.removeItem(getUserKey(key))
+        };
+
+        function submitBooking() {
+            showToast('✅ Your booking is confirmed.');
+            
+            // Save to localStorage
+            const existingBookingsStr = db.getItem('agriride_bookings');
+            let bookingsList = existingBookingsStr ? JSON.parse(existingBookingsStr) : [];
+            const newBooking = {
+                id: 'AR-' + Math.floor(10000 + Math.random() * 90000),
+                ...currentBookingData,
+                status: 'Confirmed'
+            };
+            bookingsList.unshift(newBooking);
+            db.setItem('agriride_bookings', JSON.stringify(bookingsList));
+            
+            // Push Notification
+            const notificationsStr = db.getItem('agriride_notifications');
+            let notifications = notificationsStr ? JSON.parse(notificationsStr) : [];
+            notifications.unshift({
+                id: newBooking.id,
+                title: 'Booking Confirmed!',
+                message: `Your booking for ${currentBookingData.machine} is confirmed.`,
+                time: new Date().toLocaleString(),
+                unread: true
+            });
+            db.setItem('agriride_notifications', JSON.stringify(notifications));
+
+            // Update metrics
+            let bkCount = parseInt(db.getItem('agriride_metric_bookings') || '0');
+            db.setItem('agriride_metric_bookings', (bkCount + 1).toString());
+            
+            setTimeout(() => {
+                window.location.href = 'index.html?view=bookings&nosplash=1';
+            }, 1800);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2200);
+        }
+    </script>
+</body>
+</html>

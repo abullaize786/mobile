@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AgriRide - Booking Details</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet CSS for interactive map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <style>
+         :root {
+            --primary: #1D7C33;
+            --primary-light: #22c55e;
+            --primary-bg: #f0fdf4;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --bg-main: #ffffff;
+            --bg-gray: #f9fafb;
+            --border-color: #e5e7eb;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #e5e5e5;
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+        }
+        /* ── APP SHELL ── */
+        
+        .app-container {
+            max-width: 428px;
+            margin: 0 auto;
+            background: var(--bg-gray);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.12);
+            position: relative;
+        }
+        /* ── HEADER ── */
+        
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            background: var(--bg-main);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .back-btn {
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-gray);
+            border-radius: 50%;
+            font-size: 15px;
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            text-decoration: none;
+        }
+        
+        .back-btn:hover {
+            background: var(--border-color);
+        }
+        
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .header-brand-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 14px;
+        }
+        
+        .header-brand-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .header-notif {
+            position: relative;
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--text-main);
+            cursor: pointer;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .notif-dot {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 1.5px solid var(--bg-main);
+        }
+        /* ── BODY ── */
+        
+        .page-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 16px 110px;
+            scrollbar-width: none;
+        }
+        
+        .page-body::-webkit-scrollbar {
+            display: none;
+        }
+        /* ── MACHINE SUMMARY CARD ── */
+        
+        .machine-card {
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        
+        .machine-thumb {
+            width: 64px;
+            height: 48px;
+            border-radius: 10px;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 1px solid var(--border-color);
+        }
+        
+        .machine-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .machine-info {
+            flex: 1;
+        }
+        
+        .machine-label {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 2px;
+        }
+        
+        .machine-name {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+        
+        .machine-check {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(29, 124, 51, 0.3);
+        }
+        /* ── SECTION CARD ── */
+        
+        .section-card {
+            background: var(--bg-main);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+        }
+        
+        .section-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+        /* ── 2-COL GRID ── */
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        /* ── FIELD GROUP ── */
+        
+        .field-group {
+            margin-bottom: 12px;
+        }
+        
+        .field-group:last-child {
+            margin-bottom: 0;
+        }
+        
+        .field-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+        /* ── SELECT ── */
+        
+        .select-wrap {
+            position: relative;
+        }
+        
+        .booking-select {
+            width: 100%;
+            appearance: none;
+            -webkit-appearance: none;
+            background: var(--bg-gray);
+            border: 1.5px solid var(--border-color);
+            border-radius: 11px;
+            padding: 11px 36px 11px 36px;
+            font-size: 13px;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-muted);
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        
+        .booking-select.filled {
+            color: var(--text-main);
+        }
+        
+        .booking-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(29, 124, 51, 0.08);
+            background: var(--bg-main);
+        }
+        
+        .select-prefix {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 13px;
+            pointer-events: none;
+        }
+        
+        .select-arrow {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 11px;
+            pointer-events: none;
+        }
+        /* ── TEXTAREA ── */
+        
+        .notes-wrap {
+            position: relative;
+        }
+        
+        .notes-icon {
+            position: absolute;
+            left: 11px;
+            top: 13px;
+            color: var(--primary);
+            font-size: 13px;
+            pointer-events: none;
+        }
+        
+        .notes-input {
+            width: 100%;
+            background: var(--bg-gray);
+            border: 1.5px solid var(--border-color);
+            border-radius: 11px;
+            padding: 11px 12px 28px 34px;
+            font-size: 13px;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            outline: none;
+            resize: none;
+            min-height: 80px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        
+        .notes-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(29, 124, 51, 0.08);
+            background: var(--bg-main);
+        }
+        
+        .notes-input::placeholder {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+        
+        .notes-char-count {
+            position: absolute;
+            bottom: 8px;
+            right: 12px;
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+        /* ── LOCATION INPUT ── */
+        
+        .location-wrap {
+            position: relative;
+        }
+        
+        .location-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 13px;
+            pointer-events: none;
+        }
+        
+        .location-input {
+            width: 100%;
+            background: var(--bg-gray);
+            border: 1.5px solid var(--border-color);
+            border-radius: 11px;
+            padding: 12px 44px 12px 34px;
+            font-size: 13px;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        
+        .location-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(29, 124, 51, 0.08);
+            background: var(--bg-main);
+        }
+        
+        .location-input::placeholder {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+        
+        .gps-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-bg);
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            width: 30px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .gps-btn:hover {
+            background: #d1fae5;
+        }
+        /* ── SHOW ROUTE BUTTON ── */
+        
+        .route-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 14px rgba(29, 124, 51, 0.28);
+            transition: background 0.2s, transform 0.12s;
+            margin-top: 12px;
+        }
+        
+        .route-btn:hover {
+            background: #16652a;
+        }
+        
+        .route-btn:active {
+            transform: scale(0.98);
+        }
+        /* ── MAP ── */
+        
+        .map-card {
+            background: var(--bg-main);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            margin-bottom: 14px;
+        }
+        
+        #route-map {
+            width: 100%;
+            height: 200px;
+            display: none;
+            /* shown after Show Route */
+        }
+        
+        .map-placeholder {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--text-muted);
+        }
+        
+        .map-placeholder i {
+            font-size: 32px;
+            color: #a7f3d0;
+        }
+        
+        .map-placeholder p {
+            font-size: 12px;
+            font-weight: 500;
+        }
+        /* ── BOTTOM CTA ── */
+        
+        .cta-bar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 428px;
+            padding: 14px 16px 24px;
+            background: var(--bg-main);
+            border-top: 1px solid var(--border-color);
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+            z-index: 50;
+        }
+        
+        .continue-btn {
+            width: 100%;
+            background: #111827;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 6px 20px rgba(17, 24, 39, 0.25);
+            transition: background 0.2s, transform 0.12s;
+        }
+        
+        .continue-btn:hover {
+            background: #1f2937;
+        }
+        
+        .continue-btn:active {
+            transform: scale(0.98);
+        }
+        /* ── TOAST ── */
+        
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-120px);
+            background: #1f2937;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 24px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+            z-index: 9999;
+            opacity: 0;
+            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+        /* Leaflet overrides */
+        
+        .leaflet-control-attribution {
+            display: none !important;
+        }
+        
+        .leaflet-container {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- Header -->
+        <header class="page-header">
+            <a href="booking.html" class="back-btn" id="back-link">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <div class="header-brand">
+                <div class="header-brand-icon">
+                    <i class="fa-solid fa-tractor"></i>
+                </div>
+                <span class="header-brand-name">AgriRide</span>
+            </div>
+            <button class="header-notif" onclick="window.location.href='index.html?view=alerts&nosplash=1'">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notif-dot"></span>
+        </button>
+        </header>
+
+        <!-- Body -->
+        <div class="page-body">
+
+            <!-- Machine Summary Card -->
+            <div class="machine-card">
+                <div class="machine-thumb">
+                    <img id="machine-img" src="tractor.png" alt="Machine">
+                </div>
+                <div class="machine-info">
+                    <div class="machine-label">Machine Type</div>
+                    <div class="machine-name" id="machine-name">Tractor</div>
+                </div>
+                <div class="machine-check">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+            </div>
+
+            <!-- Crop/Work Type & Land Size -->
+            <div class="section-card">
+                <p class="section-title">Work Details</p>
+                <div class="grid-2">
+                    <div class="field-group">
+                        <label class="field-label">Crop / Work Type</label>
+                        <div class="select-wrap">
+                            <i class="fa-solid fa-seedling select-prefix"></i>
+                            <select class="booking-select" id="crop-type" onchange="this.classList.add('filled')">
+                            <option value="" disabled selected>Select crop or work type</option>
+                            <option value="Paddy">Paddy</option>
+                            <option value="Wheat">Wheat</option>
+                            <option value="Sugarcane">Sugarcane</option>
+                            <option value="Cotton">Cotton</option>
+                            <option value="Maize">Maize</option>
+                            <option value="Vegetables">Vegetables</option>
+                            <option value="Land Plowing">Land Plowing</option>
+                            <option value="Site Excavation">Site Excavation</option>
+                            <option value="Water Supply">Water Supply</option>
+                            <option value="Drilling">Drilling</option>
+                            <option value="Other">Other</option>
+                        </select>
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label">Land Size</label>
+                        <div class="select-wrap">
+                            <i class="fa-solid fa-ruler-combined select-prefix"></i>
+                            <select class="booking-select" id="land-size" onchange="this.classList.add('filled')">
+                            <option value="" disabled selected>Select size</option>
+                            <option value="0.5 Acres">0.5 Acres</option>
+                            <option value="1 Acre">1 Acre</option>
+                            <option value="2 Acres">2 Acres</option>
+                            <option value="3 Acres">3 Acres</option>
+                            <option value="5 Acres">5 Acres</option>
+                            <option value="10 Acres">10 Acres</option>
+                            <option value="15+ Acres">15+ Acres</option>
+                        </select>
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soil Type -->
+                <div class="field-group">
+                    <label class="field-label">Soil Type</label>
+                    <div class="select-wrap">
+                        <i class="fa-solid fa-layer-group select-prefix"></i>
+                        <select class="booking-select" id="soil-type" onchange="this.classList.add('filled')">
+                        <option value="" disabled selected>Select soil type</option>
+                        <option value="Red Soil">Red Soil</option>
+                        <option value="Black Soil">Black Soil (Regur)</option>
+                        <option value="Alluvial">Alluvial Soil</option>
+                        <option value="Sandy">Sandy Soil</option>
+                        <option value="Loamy">Loamy Soil</option>
+                        <option value="Clay">Clay Soil</option>
+                        <option value="Laterite">Laterite Soil</option>
+                    </select>
+                        <i class="fa-solid fa-chevron-down select-arrow"></i>
+                    </div>
+                </div>
+
+                <!-- Notes -->
+                <div class="field-group">
+                    <label class="field-label">Notes (Optional)</label>
+                    <div class="notes-wrap">
+                        <i class="fa-regular fa-note-sticky notes-icon"></i>
+                        <textarea id="notes-input" class="notes-input" placeholder="Add any additional notes..." maxlength="500" oninput="updateCharCount(this)"></textarea>
+                        <span class="notes-char-count" id="char-count">0/500</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location -->
+            <div class="section-card">
+                <p class="section-title">Location</p>
+                <div class="field-group">
+                    <div class="location-wrap">
+                        <i class="fa-solid fa-location-dot location-icon"></i>
+                        <input type="text" id="location-input" class="location-input" placeholder="Enter pickup or current location">
+                        <button class="gps-btn" onclick="useMyLocation()" title="Use current location">
+                        <i class="fa-solid fa-location-crosshairs"></i>
+                    </button>
+                    </div>
+                </div>
+                <button class="route-btn" onclick="showRoute()">
+                <i class="fa-solid fa-route"></i> Show Route
+            </button>
+            </div>
+
+            <!-- Map Card -->
+            <div class="map-card" id="map-card">
+                <div class="map-placeholder" id="map-placeholder">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <p>Enter a location and tap Show Route</p>
+                </div>
+                <div id="route-map"></div>
+            </div>
+
+        </div>
+        <!-- /page-body -->
+
+        <!-- Bottom CTA -->
+        <div class="cta-bar">
+            <button class="continue-btn" onclick="continueToDateTime()">
+                <span>Next</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+    </div>
+    <!-- /app-container -->
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-circle-check" style="color:#4ade80"></i>
+        <span id="toast-msg">Done!</span>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        const machineImages = {
+            'Tractor': 'tractor.png',
+            'JCB': 'jcb.png',
+            'Harvester': 'harvester.png',
+            'Borewell Machine': 'borewell.png'
+        };
+
+        let urlParams = {};
+        let map = null;
+        let routeLayer = null;
+        let userMarker = null;
+        let destMarker = null;
+        let mapInitialized = false;
+
+        // ── On Load ────────────────────────────────────────────────────────
+        window.addEventListener('DOMContentLoaded', () => {
+            urlParams = Object.fromEntries(new URLSearchParams(window.location.search));
+
+            const machine = urlParams.machine || 'Tractor';
+            document.getElementById('machine-name').textContent = machine;
+            document.getElementById('machine-img').src = machineImages[machine] || 'tractor.png';
+            document.getElementById('machine-img').alt = machine;
+
+            // Pre-fill address into location field if provided
+            if (urlParams.address) {
+                document.getElementById('location-input').value = urlParams.address;
+            }
+
+            // Update back link to preserve params
+            const backParams = new URLSearchParams({
+                machine: urlParams.machine || 'Tractor',
+                date: urlParams.date || '',
+                time: urlParams.time || '',
+                phone: urlParams.phone || '',
+                address: urlParams.address || '',
+                duration: urlParams.duration || '1 Day',
+                operator: urlParams.operator || '1'
+            });
+            document.getElementById('back-link').href = 'booking.html?' + backParams.toString();
+        });
+
+        // ── Char count ─────────────────────────────────────────────────────
+        function updateCharCount(el) {
+            document.getElementById('char-count').textContent = el.value.length + '/500';
+        }
+
+        // ── GPS ────────────────────────────────────────────────────────────
+        function useMyLocation() {
+            if (!navigator.geolocation) {
+                showToast('Geolocation not supported on this device.');
+                return;
+            }
+            showToast('📍 Getting your location...');
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    const {
+                        latitude,
+                        longitude
+                    } = pos.coords;
+                    // Reverse geocode using Nominatim (free, no key)
+                    fetch(`https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`)
+                        .then(r => r.json())
+                        .then(data => {
+                            const label = data.display_name || `${latitude.toFixed(4)}, ${longitude.toFixed(4)}`;
+                            document.getElementById('location-input').value = label;
+                            showToast('📍 Location detected!');
+                            renderMap(latitude, longitude);
+                        })
+                        .catch(() => {
+                            document.getElementById('location-input').value = `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`;
+                            renderMap(latitude, longitude);
+                        });
+                },
+                () => {
+                    showToast('Could not get location. Please enter manually.', true);
+                }
+            );
+        }
+
+        // ── Show Route ─────────────────────────────────────────────────────
+        function showRoute() {
+            const locVal = document.getElementById('location-input').value.trim();
+            if (!locVal) {
+                showToast('Please enter a location first.', true);
+                document.getElementById('location-input').focus();
+                return;
+            }
+
+            showToast('🗺️ Loading map...');
+
+            // Geocode with Nominatim
+            fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(locVal)}&format=json&limit=1`)
+                .then(r => r.json())
+                .then(results => {
+                    if (!results || results.length === 0) {
+                        // fallback to a default location in Tamil Nadu
+                        renderMap(11.0168, 76.9558);
+                        return;
+                    }
+                    const {
+                        lat,
+                        lon
+                    } = results[0];
+                    renderMap(parseFloat(lat), parseFloat(lon));
+                })
+                .catch(() => renderMap(11.0168, 76.9558));
+        }
+
+        // ── Render Map ─────────────────────────────────────────────────────
+        function renderMap(lat, lon) {
+            // Show map container
+            document.getElementById('map-placeholder').style.display = 'none';
+            const mapEl = document.getElementById('route-map');
+            mapEl.style.display = 'block';
+
+            // Destination offset (simulated AgriRide dispatch center ~2km away)
+            const destLat = lat + 0.018;
+            const destLon = lon + 0.014;
+
+            if (!mapInitialized) {
+                map = L.map('route-map', {
+                    zoomControl: false,
+                    dragging: true,
+                    scrollWheelZoom: false
+                }).setView([lat, lon], 14);
+
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    maxZoom: 19
+                }).addTo(map);
+
+                mapInitialized = true;
+            } else {
+                map.setView([lat, lon], 14);
+                if (routeLayer) map.removeLayer(routeLayer);
+                if (userMarker) map.removeLayer(userMarker);
+                if (destMarker) map.removeLayer(destMarker);
+            }
+
+            // Dashed route polyline
+            routeLayer = L.polyline([
+                [lat, lon],
+                [destLat, destLon]
+            ], {
+                color: '#1D7C33',
+                weight: 3,
+                dashArray: '8, 8',
+                opacity: 0.85
+            }).addTo(map);
+
+            // User marker (blue circle)
+            userMarker = L.circleMarker([lat, lon], {
+                radius: 10,
+                color: '#2563eb',
+                fillColor: '#3b82f6',
+                fillOpacity: 1,
+                weight: 3
+            }).addTo(map);
+
+            // Destination marker (red pin)
+            const redIcon = L.icon({
+                iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png',
+                shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+                iconSize: [25, 41],
+                iconAnchor: [12, 41]
+            });
+            destMarker = L.marker([destLat, destLon], {
+                icon: redIcon
+            }).addTo(map);
+
+            // Fit bounds
+            map.fitBounds([
+                [lat, lon],
+                [destLat, destLon]
+            ], {
+                padding: [30, 30]
+            });
+
+            showToast('✅ Route loaded!');
+        }
+
+        // ── Continue to Booking Confirmation ────────────────────────────────
+        function continueToDateTime() {
+            const cropType = document.getElementById('crop-type').value;
+            const landSize = document.getElementById('land-size').value;
+            const soilType = document.getElementById('soil-type').value;
+            const notes = document.getElementById('notes-input').value.trim();
+            const location = document.getElementById('location-input').value.trim();
+
+            if (!location) {
+                showToast('Please enter your farm location.', true);
+                document.getElementById('location-input').focus();
+                return;
+            }
+
+            const params = new URLSearchParams({
+                ...urlParams,
+                cropType,
+                landSize,
+                soilType,
+                notes,
+                location
+            });
+
+            window.location.href = 'booking-confirm.html?' + params.toString();
+        }
+
+        // ── Toast ──────────────────────────────────────────────────────────
+        function showToast(msg, isWarn = false) {
+            const t = document.getElementById('toast');
+            const icon = t.querySelector('i');
+            document.getElementById('toast-msg').textContent = msg;
+            icon.style.color = isWarn ? '#f59e0b' : '#4ade80';
+            icon.className = isWarn ?
+                'fa-solid fa-triangle-exclamation' :
+                'fa-solid fa-circle-check';
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2500);
+        }
+    </script>
+</body>
+
+</html>
